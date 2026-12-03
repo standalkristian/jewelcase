@@ -73,6 +73,12 @@ Jewelcase/
   - lower, or no rating → grey `--rating-low` (`#888`)
 - **Order:** the album list is shuffled randomly on every page load (`shuffle()`), and Random is the default sort.
 
+### Keyboard and accessibility
+- Covers, sort chips, genre/tag chips and mood buttons are all `<button>`s, so Tab reaches them and Enter or Space activates them. Buttons get their default look undone in CSS (`.album-card`, `button.filter-chip`), so they look the same as before.
+- **Focus ring:** `--focus-ring` and `--focus-ring-offset` in `:root`, used by `:focus-visible` on covers and chips. It only shows when using the keyboard, never on mouse clicks. Mood buttons have their own `:focus-visible` rule, which is commented out (no ring), so they show nothing for now.
+- Clicking a chip re-renders every chip, so `rerender()` remembers which chip had focus (group and position) and puts it back.
+- The modal: see "Closing" below.
+
 ### Toolbar: search, count, sort (`.grid-toolbar`; `SORTS`, `sortAlbums`, `matchesSearch` in `script.js`)
 - A slim row above the grid (it scrolls with the grid): search box, a live album count ("95 albums" / "12 of 95 albums"), and sort chips on the right.
 - **Sort chips:** Random, Rating, Year, Artist, Length, Recently added. Each starts in a sensible direction (the `dir` in `SORTS`: highest/newest/longest first, Artist A to Z); clicking the active chip again flips it, shown by ↓/↑ and a tooltip. Clicking Random while it's active reshuffles. Ties fall back to artist A to Z, then year.
@@ -116,7 +122,9 @@ In the filter sidebar, mood buttons are dark (`--c3`) when off and take the mood
   - **Header:** a gem-shaped rating badge (pentagon SVG, coloured with `getRatingColor`), the artist (subtitle) and the title (*Knewave*). A zig-zag "wave" divider draws itself in underneath.
   - **Row 1:** mood icons (coloured squares that float in one after another) | vertical wave divider | Info: genre • year • type, then the runtime.
   - **Row 2:** tracklist (scrollable) | vertical wave divider | tags as pills.
-- **Closing:** clicking anywhere (including inside the panel) or pressing Escape.
+- **Closing:** clicking outside the panel (on the dark backdrop) or pressing Escape. Clicks inside the panel do nothing.
+- **Focus:** opening moves keyboard focus into the panel and makes the page behind `inert` (unclickable, skipped by Tab) via `setPageInert()`. Tab then reaches the scrollable tracklist (arrow keys scroll it). Closing gives focus back to the cover you opened (`modalReturnFocus`).
+- Shows every mood the album has (up to all 11), each with its own float-in delay.
 - Animations have a `prefers-reduced-motion` fallback.
 
 ### Typography
@@ -207,8 +215,6 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - Three tracklists have a track without a readable `(m:ss)` time, so their Length sort is slightly short: Carly Rae Jepsen – EMOTION SIDE B (`"Roses 3:40"`, missing parentheses but still read), Mndsgn – Breatharian (`"Bootleg Sungazing Techniques"`, no time) and Fazer – Yamaha (`"22bhp down ()"`, empty time).
 - Not responsive: fixed 5-column grid, fixed 320px sidebar, 720px modal cover column, and the page can't scroll on small screens.
 - Hover sharpness glitch: hovering a cover makes it look slightly soft, then about a second later it snaps sharp. Likely cause: `.album-card` has `will-change: transform`, so the browser scales an already-drawn bitmap of the card during the hover zoom and only redraws it crisply once it's idle. Not investigated yet.
-- The modal shows at most 10 mood icons (`visible.slice(0, 10)` in `setMoodIcons`), but there are 11 moods, so an album with all 11 would lose the last one.
-- Accessibility: album cards are `<div>`s (not focusable or keyboard-operable), the modal doesn't move focus, and clicking inside the modal panel closes it (`data-close` on the backdrop is never used).
 
 **Git**
 - `cardd-redesign` is a leftover branch with a typo in the name.

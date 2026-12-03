@@ -99,13 +99,14 @@ function setMoodIcons(id, moods) {
   const visible = list.filter((m) => m.toLowerCase() !== "placeholder");
 
   // If none, show nothing (or you can show a subtle placeholder)
-  visible.slice(0, 10).forEach((m) => {
+  visible.forEach((m) => {
     const { label, color } = moodStyle(m);
 
     const wrap = document.createElement("div");
     wrap.className = "mood-icon";
     wrap.style.background = color;
     wrap.title = label; // hover tooltip
+    wrap.setAttribute("role", "img"); // so screen readers read the label
     wrap.setAttribute("aria-label", label);
     wrap.innerHTML = moodSvg(m);
 
@@ -216,6 +217,12 @@ function openAlbumModal(album, anim) {
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
 
+  // Keyboard focus: move it into the panel and lock the page behind
+  // (`inert` makes it unclickable and skipped by Tab) until the modal closes.
+  modalReturnFocus = anim?.returnFocus ?? document.activeElement;
+  setPageInert(true);
+  modal.querySelector(".modal-panel").focus({ preventScroll: true });
+
   if (anim && anim.fromRect) {
     modal.classList.add("is-flying"); // ✅ freeze panel/backdrop transitions
 
@@ -280,10 +287,21 @@ function openAlbumModal(album, anim) {
   setPills("modal-tags", album.tags);
 }
 
+// The element to give focus back to when the modal closes (the cover you opened).
+let modalReturnFocus = null;
+
+function setPageInert(on) {
+  document.querySelectorAll(".site-header, .layout").forEach((el) => (el.inert = on));
+}
+
 function closeAlbumModal() {
   const modal = document.getElementById("album-modal");
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
+
+  setPageInert(false);
+  if (modalReturnFocus?.isConnected) modalReturnFocus.focus({ preventScroll: true });
+  modalReturnFocus = null;
 }
 
 // ===== filtering logic =====
@@ -417,7 +435,10 @@ function renderAlbums(albums, grid) {
   }
 
   albums.forEach((album) => {
-    const card = document.createElement("div");
+    // A <button>, so you can Tab to a cover and open it with Enter or Space.
+    const card = document.createElement("button");
+    card.type = "button";
+    card.setAttribute("aria-label", `${album.artist} – ${album.title}, rated ${album.rating}`);
 
     card.addEventListener("mouseenter", () => {
       // random between -5 and +15 (right-biased)
@@ -446,10 +467,11 @@ function renderAlbums(albums, grid) {
       const fromRect = img.getBoundingClientRect();
       const radius = getComputedStyle(card).borderRadius;
 
-      openAlbumModal(album, { fromRect, radius });
+      openAlbumModal(album, { fromRect, radius, returnFocus: card });
     });
 
-    const rating = document.createElement("div");
+    // a <span>, since a button may only hold inline elements
+    const rating = document.createElement("span");
     rating.className = "album-rating";
     rating.textContent = album.rating;
     rating.style.background = getRatingColor(Number(album.rating));
@@ -503,11 +525,14 @@ function renderChips(container, values, selectedSet, onToggle) {
   clear(container);
 
   values.forEach((value) => {
-    const chip = document.createElement("div");
+    const chip = document.createElement("button");
+    chip.type = "button";
     chip.className = "filter-chip";
     chip.textContent = value;
 
-    if (selectedSet.has(value)) chip.classList.add("is-active");
+    const isOn = selectedSet.has(value);
+    chip.classList.toggle("is-active", isOn);
+    chip.setAttribute("aria-pressed", isOn ? "true" : "false");
 
     chip.addEventListener("click", () => onToggle(value));
     container.appendChild(chip);
@@ -519,12 +544,13 @@ async function init() {
 
   const modal = document.getElementById("album-modal");
 
-  modal.addEventListener("click", () => {
-    closeAlbumModal();
+  // Only a click outside the panel (on the dark backdrop) closes the modal.
+  modal.addEventListener("click", (e) => {
+    if (!e.target.closest(".modal-panel")) closeAlbumModal();
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeAlbumModal();
+    if (e.key === "Escape" && modal.classList.contains("is-open")) closeAlbumModal();
   });
   const genresEl = document.getElementById("filter-genres");
   const moodsEl = document.getElementById("filter-moods");
@@ -600,6 +626,12 @@ async function init() {
   }
 
   function rerender() {
+    // Every chip is rebuilt below, which would drop keyboard focus. Remember
+    // which chip had it (its group and position) and put it back afterwards.
+    const focused = document.activeElement;
+    const focusGroup = [sortEl, genresEl, moodsEl, tagsEl].find((el) => el.contains(focused));
+    const focusIndex = focusGroup ? [...focusGroup.children].indexOf(focused) : -1;
+
     renderSortChips(sortEl, state.sort, pickSort);
 
     // update chips (active outline)
@@ -628,6 +660,8 @@ async function init() {
       visible.length === total
         ? `${total} albums`
         : `${visible.length} of ${total} album${total === 1 ? "" : "s"}`;
+
+    if (focusIndex >= 0) focusGroup.children[focusIndex]?.focus();
   }
 
   searchEl.addEventListener("input", () => {
