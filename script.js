@@ -303,10 +303,118 @@ function matchesFilters(album, state) {
   return genreOk && moodOk && tagOk;
 }
 
+// ===== sorting and search =====
+
+// The sort chips, in display order. `dir` is the direction a sort starts in
+// when you pick it; clicking the active chip again flips it. `hint` is the
+// tooltip for each direction.
+const SORTS = [
+  { key: "random", label: "Random" },
+  { key: "rating", label: "Rating", dir: "desc", hint: { desc: "Highest first", asc: "Lowest first" } },
+  { key: "year", label: "Year", dir: "desc", hint: { desc: "Newest first", asc: "Oldest first" } },
+  { key: "artist", label: "Artist", dir: "asc", hint: { asc: "A to Z", desc: "Z to A" } },
+  { key: "length", label: "Length", dir: "desc", hint: { desc: "Longest first", asc: "Shortest first" } },
+  { key: "added", label: "Recently added", dir: "desc", hint: { desc: "Newest first", asc: "Oldest first" } },
+];
+
+// Total length in seconds, added up from the "(m:ss)" at the end of each
+// track. A track without a readable time counts as 0.
+function albumSeconds(album) {
+  const tracks = Array.isArray(album.tracklist) ? album.tracklist : [];
+  return tracks.reduce((sum, track) => {
+    const m = /\(?(\d+):(\d{2})\)?\s*$/.exec(norm(track));
+    return m ? sum + Number(m[1]) * 60 + Number(m[2]) : sum;
+  }, 0);
+}
+
+// Lowercase and strip accents, so "sergio" finds "Sérgio".
+function fold(s) {
+  return norm(s)
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+}
+
+// Everything the search box looks in, as one folded string.
+function searchText(album) {
+  const tags = Array.isArray(album.tags) ? album.tags.filter(isRealTag) : [];
+  const tracks = Array.isArray(album.tracklist) ? album.tracklist : [];
+  return fold([album.artist, album.title, album.main_genre, ...tags, ...tracks].join("\n"));
+}
+
+// Every word in the search must appear somewhere: "miles blue" finds Kind Of Blue.
+function matchesSearch(text, query) {
+  return fold(query)
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => text.includes(word));
+}
+
+// `info` maps each album to { added, seconds, text }, worked out once at load.
+function sortAlbums(albums, sort, info) {
+  if (sort.key === "random") return albums; // already in shuffled order
+
+  const byArtist = (a, b) =>
+    a.artist.localeCompare(b.artist, undefined, { sensitivity: "base" }) ||
+    a.release_year - b.release_year;
+
+  const value = {
+    rating: (a) => Number(a.rating),
+    year: (a) => Number(a.release_year),
+    length: (a) => info.get(a).seconds,
+    added: (a) => info.get(a).added,
+  }[sort.key];
+
+  const sign = sort.dir === "asc" ? 1 : -1;
+  return [...albums].sort((a, b) => {
+    if (sort.key === "artist") return sign * byArtist(a, b);
+    // ties (same rating, same year…) fall back to artist A to Z
+    return sign * (value(a) - value(b)) || byArtist(a, b);
+  });
+}
+
+function renderSortChips(container, sort, onPick) {
+  clear(container);
+
+  SORTS.forEach(({ key, label, hint }) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-chip sort-chip";
+    btn.textContent = label;
+
+    const isActive = sort.key === key;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+
+    if (isActive && sort.dir) {
+      const arrow = document.createElement("span");
+      arrow.className = "sort-dir";
+      arrow.textContent = sort.dir === "asc" ? "↑" : "↓";
+      btn.appendChild(arrow);
+      btn.title = `${hint[sort.dir]} (click to flip)`;
+    } else if (key === "random") {
+      btn.title = isActive ? "Click to reshuffle" : "Random order";
+    } else {
+      btn.title = hint[SORTS.find((s) => s.key === key).dir];
+    }
+
+    btn.addEventListener("click", () => onPick(key));
+    container.appendChild(btn);
+  });
+}
+
 // ===== render =====
 
 function renderAlbums(albums, grid) {
   clear(grid);
+
+  if (albums.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "grid-empty";
+    empty.textContent = "No albums match. Try a different search or fewer filters.";
+    grid.appendChild(empty);
+    return;
+  }
 
   albums.forEach((album) => {
     const card = document.createElement("div");
@@ -422,9 +530,20 @@ async function init() {
   const moodsEl = document.getElementById("filter-moods");
   const tagsEl = document.getElementById("filter-tags");
   const clearBtn = document.getElementById("clear-filters");
+  const searchEl = document.getElementById("search");
+  const countEl = document.getElementById("album-count");
+  const sortEl = document.getElementById("sort-options");
 
   const response = await fetch("data/albums.json");
-  const allAlbums = shuffle(await response.json());
+  const loaded = await response.json();
+
+  // Worked out once per album: its position in albums.json (for "Recently
+  // added"), its length in seconds, and the text the search looks in.
+  const info = new Map(
+    loaded.map((a, i) => [a, { added: i, seconds: albumSeconds(a), text: searchText(a) }]),
+  );
+
+  let allAlbums = shuffle(loaded);
   const allGenres = uniqSorted(allAlbums.map((a) => a.main_genre));
 
   // build distinct lists
@@ -463,9 +582,26 @@ async function init() {
     genres: new Set(),
     moods: new Set(),
     tags: new Set(),
+    sort: { key: "random", dir: null },
+    query: "",
   };
 
+  function pickSort(key) {
+    if (key === "random") {
+      // clicking Random while it's active reshuffles
+      if (state.sort.key === "random") allAlbums = shuffle(allAlbums);
+      state.sort = { key, dir: null };
+    } else if (state.sort.key === key) {
+      state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc";
+    } else {
+      state.sort = { key, dir: SORTS.find((s) => s.key === key).dir };
+    }
+    rerender();
+  }
+
   function rerender() {
+    renderSortChips(sortEl, state.sort, pickSort);
+
     // update chips (active outline)
     renderChips(genresEl, allGenres, state.genres, (val) => {
       state.genres.has(val) ? state.genres.delete(val) : state.genres.add(val);
@@ -482,9 +618,30 @@ async function init() {
       rerender();
     });
 
-    const visible = allAlbums.filter((a) => matchesFilters(a, state));
-    renderAlbums(visible, grid);
+    const visible = allAlbums.filter(
+      (a) => matchesFilters(a, state) && matchesSearch(info.get(a).text, state.query),
+    );
+    renderAlbums(sortAlbums(visible, state.sort, info), grid);
+
+    const total = allAlbums.length;
+    countEl.textContent =
+      visible.length === total
+        ? `${total} albums`
+        : `${visible.length} of ${total} album${total === 1 ? "" : "s"}`;
   }
+
+  searchEl.addEventListener("input", () => {
+    state.query = searchEl.value;
+    rerender();
+  });
+
+  searchEl.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && searchEl.value) {
+      searchEl.value = "";
+      state.query = "";
+      rerender();
+    }
+  });
 
   clearBtn.addEventListener("click", () => {
     state.genres.clear();

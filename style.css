@@ -38,6 +38,13 @@
   /* 8.0 and up */
   --rating-low: #888;
   /* below 8.0, or no rating */
+
+  /* Toolbar above the grid (search, album count, sort) */
+  --search-width: 300px;
+  --toolbar-bg: rgba(0, 0, 0, 0.45);
+  /* search box background */
+  --toolbar-bg-focus: rgba(0, 0, 0, 0.6);
+  /* search box while typing */
 }
 
 
@@ -212,6 +219,94 @@ body {
 
 .filter-chip.is-active {
   background: rgba(0, 0, 0, 1);
+}
+
+/* ===== Grid toolbar: search, album count, sort ===== */
+
+.grid-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: var(--search-width);
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.25rem;
+  background: var(--toolbar-bg);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: text;
+  transition: background 120ms ease;
+}
+
+.search:focus-within {
+  background: var(--toolbar-bg-focus);
+}
+
+.search svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-info);
+  font-size: 0.8rem;
+}
+
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.album-count {
+  font-family: var(--font-info);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.sort-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-left: auto;
+  /* pushes the sort chips to the right edge */
+}
+
+/* sort chips reuse .filter-chip; these just undo the default <button> look */
+.sort-chip {
+  border: 0;
+  color: inherit;
+}
+
+.sort-dir {
+  margin-left: 0.3rem;
+  opacity: 0.85;
+}
+
+.grid-empty {
+  grid-column: 1 / -1;
+  padding: 2rem 0;
+  font-family: var(--font-info);
+  font-size: 0.9rem;
+  opacity: 0.75;
 }
 
 /* ===== Album card ===== */

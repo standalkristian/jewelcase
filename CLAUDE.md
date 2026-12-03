@@ -71,7 +71,15 @@ Jewelcase/
   - `≥ 8.8` → orange `--rating-orange` (`#FF7043`)
   - `≥ 8.0` → blue `--rating-blue` (`#29B6F6`)
   - lower, or no rating → grey `--rating-low` (`#888`)
-- **Order:** the album list is shuffled randomly on every page load (`shuffle()`). There's no sorting or search yet.
+- **Order:** the album list is shuffled randomly on every page load (`shuffle()`), and Random is the default sort.
+
+### Toolbar: search, count, sort (`.grid-toolbar`; `SORTS`, `sortAlbums`, `matchesSearch` in `script.js`)
+- A slim row above the grid (it scrolls with the grid): search box, a live album count ("95 albums" / "12 of 95 albums"), and sort chips on the right.
+- **Sort chips:** Random, Rating, Year, Artist, Length, Recently added. Each starts in a sensible direction (the `dir` in `SORTS`: highest/newest/longest first, Artist A to Z); clicking the active chip again flips it, shown by ↓/↑ and a tooltip. Clicking Random while it's active reshuffles. Ties fall back to artist A to Z, then year.
+  - **Length** is added up from the `(m:ss)` at the end of each `tracklist` entry (`albumSeconds()`); the `runtime` text isn't used. A track without a readable time counts as 0.
+  - **Recently added** uses the album's position in `albums.json` (new albums are appended at the end).
+- **Search** looks in artist, title, genre, tags (not placeholder tags) and track names. It ignores case and accents ("sergio" finds Sérgio), and every word must match somewhere ("miles blue" finds Kind Of Blue). Escape clears it. It combines with the filters (AND).
+- Tweakable: `--search-width`, `--toolbar-bg`, `--toolbar-bg-focus` in `:root`; sort chips reuse `.filter-chip`.
 
 ### Filters (`matchesFilters`, `renderChips`, `renderMoodIcons`)
 - Three groups: **Mood** (icon buttons), **Genre** (text chips, from `main_genre`) and **Tags** (text chips).
@@ -196,7 +204,7 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - `runtime` is free text with typos and inconsistent formats ("mintues", "1 hours", "54 min and 40 sec"), so it can't be sorted or calculated with.
 
 **Code**
-- No sorting (by rating, year, artist) and no search. This is a gap, since ranking was part of the original idea.
+- Three tracklists have a track without a readable `(m:ss)` time, so their Length sort is slightly short: Carly Rae Jepsen – EMOTION SIDE B (`"Roses 3:40"`, missing parentheses but still read), Mndsgn – Breatharian (`"Bootleg Sungazing Techniques"`, no time) and Fazer – Yamaha (`"22bhp down ()"`, empty time).
 - Not responsive: fixed 5-column grid, fixed 320px sidebar, 720px modal cover column, and the page can't scroll on small screens.
 - Hover sharpness glitch: hovering a cover makes it look slightly soft, then about a second later it snaps sharp. Likely cause: `.album-card` has `will-change: transform`, so the browser scales an already-drawn bitmap of the card during the hover zoom and only redraws it crisply once it's idle. Not investigated yet.
 - The modal shows at most 10 mood icons (`visible.slice(0, 10)` in `setMoodIcons`), but there are 11 moods, so an album with all 11 would lose the last one.

@@ -44,6 +44,19 @@
 
   <main class="layout">
     <section class="album-grid-scroll">
+      <div class="grid-toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input id="search" type="search" placeholder="Search artists, albums, tracks, tags" autocomplete="off"
+            spellcheck="false" aria-label="Search albums" />
+        </label>
+        <span id="album-count" class="album-count" aria-live="polite"></span>
+        <div id="sort-options" class="sort-options" role="group" aria-label="Sort albums"></div>
+      </div>
+
       <div id="album-grid" class="album-grid"></div>
     </section>
 
