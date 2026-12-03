@@ -65,12 +65,12 @@ Jewelcase/
 ### Album grid (`renderAlbums` in `script.js`)
 - 5 fixed columns of square covers, with rounded corners (`border-radius: 6.5%`), a drop shadow once the image has loaded, and a fade-in.
 - **Hover:** scales to 1.025 and tilts by a random small angle (set per hover via the `--hover-rot` CSS variable).
-- **Rating badge:** a small circle in the top-left corner, coloured by `getRatingColor()`:
-  - `10` → purple `#7f48df`
-  - `≥ 9.5` → gold `#D4AF37`
-  - `≥ 8.8` → orange `#FF7043`
-  - `≥ 8.0` → blue `#29B6F6`
-  - lower → grey `#888`
+- **Rating badge:** a small circle in the top-left corner, coloured by `getRatingColor()`. The thresholds are in that function; the colours are CSS variables in `:root` in `style.css`:
+  - `10` → purple `--rating-10` (`#7f48df`)
+  - `≥ 9.5` → gold `--rating-gold` (`#D4AF37`)
+  - `≥ 8.8` → orange `--rating-orange` (`#FF7043`)
+  - `≥ 8.0` → blue `--rating-blue` (`#29B6F6`)
+  - lower, or no rating → grey `--rating-low` (`#888`)
 - **Order:** the album list is shuffled randomly on every page load (`shuffle()`). There's no sorting or search yet.
 
 ### Filters (`matchesFilters`, `renderChips`, `renderMoodIcons`)
@@ -80,7 +80,7 @@ Jewelcase/
 - The "Clear" button resets everything. Every click re-renders all chips and cards.
 
 ### Moods (`moodStyle`, `moodSvg`)
-A fixed set of 11 moods, each with a colour and a Lucide icon. Preferred display order:
+A fixed set of 11 moods, each with a colour and a Lucide icon. The colours are CSS variables in `:root` in `style.css`, named `--mood-<name>` (e.g. `--mood-relax`), plus `--mood-unknown` (`#6B7280`) for any unrecognised mood name; `moodStyle()` in `script.js` maps each mood to its variable. Preferred display order:
 
 | Mood | Colour | Icon (Lucide) |
 |---|---|---|
@@ -193,7 +193,7 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 **Code**
 - No sorting (by rating, year, artist) and no search. This is a gap, since ranking was part of the original idea.
 - Not responsive: fixed 5-column grid, fixed 320px sidebar, 720px modal cover column, and the page can't scroll on small screens.
-- Mood colours and rating colours live in JavaScript rather than CSS variables, so they're harder to tweak.
+- The modal shows at most 10 mood icons (`visible.slice(0, 10)` in `setMoodIcons`), but there are 11 moods, so an album with all 11 would lose the last one.
 - Accessibility: album cards are `<div>`s (not focusable or keyboard-operable), the modal doesn't move focus, and clicking inside the modal panel closes it (`data-close` on the backdrop is never used).
 
 **Git**

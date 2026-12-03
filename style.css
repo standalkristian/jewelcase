@@ -9,6 +9,35 @@
   --divider-color-2: rgba(255, 255, 255, 0.333);
   --wave-height: 12px;
   --wave-width: 12px;
+
+  /* Mood colours: filter buttons (when on) and modal mood icons.
+     Which mood gets which variable is set in moodStyle() in script.js. */
+  --mood-allstar: #8B5CF6;
+  --mood-work: #3B82F6;
+  --mood-focus: #9cbed4;
+  --mood-relax: #10b994;
+  --mood-walk: #1a644e;
+  --mood-workout: #F97316;
+  --mood-dance: #EC4899;
+  --mood-spicy: #c4283d;
+  --mood-romantic: #750014;
+  --mood-hearth: #c5829c;
+  --mood-sleep: #2a2e5a;
+  --mood-unknown: #6B7280;
+  /* any mood name not in the list above */
+
+  /* Rating colours: grid badge and modal gem.
+     The thresholds (10, 9.5, 8.8, 8.0) are in getRatingColor() in script.js. */
+  --rating-10: #7f48df;
+  /* exactly 10 */
+  --rating-gold: #D4AF37;
+  /* 9.5 and up */
+  --rating-orange: #FF7043;
+  /* 8.8 and up */
+  --rating-blue: #29B6F6;
+  /* 8.0 and up */
+  --rating-low: #888;
+  /* below 8.0, or no rating */
 }
 
 

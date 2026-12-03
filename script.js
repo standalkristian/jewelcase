@@ -1,23 +1,25 @@
 // ===== helpers =====
 
+// Colours live in style.css (:root, --mood-*). Inline styles accept var(),
+// so the colour is handed out as "var(--mood-…)".
 function moodStyle(name) {
   const key = norm(name).toLowerCase();
 
   const map = {
-    work: { label: "Work", color: "#3B82F6", icon: "briefcase" },
-    relax: { label: "Relax", color: "#10b994", icon: "leaf" },
-    sleep: { label: "Sleep", color: "#2a2e5a", icon: "moon" },
-    workout: { label: "Workout", color: "#F97316", icon: "dumbbell" },
-    spicy: { label: "Spicy", color: "#c4283d", icon: "chili" },
-    dance: { label: "Dance", color: "#EC4899", icon: "dance" },
-    walk: { label: "Walk", color: "#1a644e", icon: "walk" },
-    allstar: { label: "Allstar", color: "#8B5CF6", icon: "allstar" },
-    focus: { label: "Focus", color: "#9cbed4", icon: "focus" },
-    romantic: { label: "Romantic", color: "#750014", icon: "romantic" },
-    hearth: { label: "Hearth", color: "#c5829c", icon: "hearth" },
+    work: { label: "Work", color: "var(--mood-work)", icon: "briefcase" },
+    relax: { label: "Relax", color: "var(--mood-relax)", icon: "leaf" },
+    sleep: { label: "Sleep", color: "var(--mood-sleep)", icon: "moon" },
+    workout: { label: "Workout", color: "var(--mood-workout)", icon: "dumbbell" },
+    spicy: { label: "Spicy", color: "var(--mood-spicy)", icon: "chili" },
+    dance: { label: "Dance", color: "var(--mood-dance)", icon: "dance" },
+    walk: { label: "Walk", color: "var(--mood-walk)", icon: "walk" },
+    allstar: { label: "Allstar", color: "var(--mood-allstar)", icon: "allstar" },
+    focus: { label: "Focus", color: "var(--mood-focus)", icon: "focus" },
+    romantic: { label: "Romantic", color: "var(--mood-romantic)", icon: "romantic" },
+    hearth: { label: "Hearth", color: "var(--mood-hearth)", icon: "hearth" },
   };
 
-  return map[key] ?? { label: name, color: "#6B7280", icon: "dot" };
+  return map[key] ?? { label: name, color: "var(--mood-unknown)", icon: "dot" };
 }
 
 function moodSvg(name) {
@@ -140,12 +142,13 @@ function shuffle(array) {
   return copy;
 }
 
+// Colours live in style.css (:root, --rating-*); the thresholds live here.
 function getRatingColor(rating) {
-  if (rating === 10) return "#7f48df";
-  if (rating >= 9.5) return "#D4AF37";
-  if (rating >= 8.8) return "#FF7043";
-  if (rating >= 8.0) return "#29B6F6";
-  return "#888";
+  if (rating === 10) return "var(--rating-10)";
+  if (rating >= 9.5) return "var(--rating-gold)";
+  if (rating >= 8.8) return "var(--rating-orange)";
+  if (rating >= 8.0) return "var(--rating-blue)";
+  return "var(--rating-low)";
 }
 
 function norm(s) {
@@ -261,7 +264,7 @@ function openAlbumModal(album, anim) {
   const ratingEl = document.getElementById("modal-rating");
   if (ratingEl) {
     const r = Number(album.rating);
-    ratingEl.style.color = Number.isFinite(r) ? getRatingColor(r) : "#888";
+    ratingEl.style.color = Number.isFinite(r) ? getRatingColor(r) : "var(--rating-low)";
   }
 
   setMoodIcons("modal-moods", album.mood);
