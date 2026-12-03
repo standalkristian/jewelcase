@@ -40,7 +40,7 @@ Instructions for Claude when helping me add albums. The data format is described
 
 ## Cover images
 
-I save covers myself into `images/`, as JPG, around 600–800px square and under ~200 KB. Spotify's own cover image (640×640) is ideal. Just tell me the filename to use.
+I save covers myself into `images/`, as real JPEGs (not a PNG or WebP renamed to `.jpg`), at most 1000px square and ideally under ~200 KB. Spotify's own cover image (640×640) is ideal. Just tell me the filename to use.
 
 ## Finishing placeholder albums
 

@@ -169,7 +169,7 @@ A single JSON array of album objects. Currently **95 albums**. Every album has a
 }
 ```
 
-**Cover filenames:** lowercase `artist-title.jpg`, with spaces replaced by hyphens and other punctuation kept as-is, e.g. `quickly,-quickly-the-long-and-short-of-it.jpg`, `larry-june-&-the-alchemist-the-great-escape.jpg`.
+**Cover filenames:** lowercase `artist-title.jpg`, with spaces replaced by hyphens and other punctuation kept as-is, e.g. `quickly,-quickly-the-long-and-short-of-it.jpg`, `larry-june-&-the-alchemist-the-great-escape.jpg`. Covers are real JPEGs, at most 1000px square, quality 85 (shrunk in December 2026; the image folder went from ~24 MB to ~12 MB).
 
 **Placeholders for unfinished entries:**
 - `"mood": ["placeholder"]` means moods aren't decided yet (hidden in the UI).
@@ -189,10 +189,6 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - Tags: around 230 unique values, many used once, plus near-duplicates (`Synth Pop` / `Synth-Pop`, `Psychedelic` / `Psychedelia`, `Walks` / `Evening walks`, `Relaxing` / `Relaxed`), placeholders and two empty strings `""`.
 - `type` uses both `Live` and `Live Album`.
 - `runtime` is free text with typos and inconsistent formats ("mintues", "1 hours", "54 min and 40 sec"), so it can't be sorted or calculated with.
-- Cover file `portio-quartet-portio-quartet.jpg` has a typo (the artist is Portico Quartet). It works, but it's inconsistent.
-
-**Images**
-- Some covers are very large (`conan-gray-found-heaven.jpg` 2.7 MB, `quickly,-quickly-…jpg` 2.2 MB, `mike-faith-is-a-rock.jpg` 1.3 MB). Around 600–800px and under ~200 KB is plenty.
 
 **Code**
 - No sorting (by rating, year, artist) and no search. This is a gap, since ranking was part of the original idea.
