@@ -193,6 +193,7 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 **Code**
 - No sorting (by rating, year, artist) and no search. This is a gap, since ranking was part of the original idea.
 - Not responsive: fixed 5-column grid, fixed 320px sidebar, 720px modal cover column, and the page can't scroll on small screens.
+- Hover sharpness glitch: hovering a cover makes it look slightly soft, then about a second later it snaps sharp. Likely cause: `.album-card` has `will-change: transform`, so the browser scales an already-drawn bitmap of the card during the hover zoom and only redraws it crisply once it's idle. Not investigated yet.
 - The modal shows at most 10 mood icons (`visible.slice(0, 10)` in `setMoodIcons`), but there are 11 moods, so an album with all 11 would lose the last one.
 - Accessibility: album cards are `<div>`s (not focusable or keyboard-operable), the modal doesn't move focus, and clicking inside the modal panel closes it (`data-close` on the backdrop is never used).
 
