@@ -53,6 +53,14 @@
           <input id="search" type="search" placeholder="Search artists, albums, tracks, tags" autocomplete="off"
             spellcheck="false" aria-label="Search albums" />
         </label>
+        <!-- only shown on small screens, where the filters live in a drawer -->
+        <button id="filters-toggle" class="filters-toggle" type="button" aria-controls="filters" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" /><path d="M21 12h-9" />
+            <path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" />
+          </svg>
+          Filters<span id="filters-badge" class="filters-badge"></span>
+        </button>
         <span id="album-count" class="album-count" aria-live="polite"></span>
         <div id="sort-options" class="sort-options" role="group" aria-label="Sort albums"></div>
       </div>
@@ -60,10 +68,11 @@
       <div id="album-grid" class="album-grid"></div>
     </section>
 
-    <aside class="filters">
+    <aside id="filters" class="filters" tabindex="-1" aria-label="Filters">
       <div class="filters-header">
         <div class="filters-title">Filters</div>
         <button id="clear-filters" class="btn-clear" type="button">Clear</button>
+        <button id="filters-done" class="btn-clear filters-done" type="button">Done</button>
       </div>
 
       <div class="filter-section">
@@ -82,6 +91,9 @@
       </div>
     </aside>
   </main>
+
+  <!-- dims the page behind the filter drawer on small screens -->
+  <div id="filters-backdrop" class="filters-backdrop"></div>
 
 
   <!-- Album modal -->

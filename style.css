@@ -50,6 +50,12 @@
      never on mouse clicks (that's what :focus-visible does). */
   --focus-ring: 2px solid rgba(255, 255, 255, 0.85);
   --focus-ring-offset: 3px;
+
+  /* Covers per row. Changed per screen size in "Small screens" at the end. */
+  --grid-cols: 5;
+
+  /* Background of the filter drawer on small screens */
+  --drawer-bg: #1a0c08;
 }
 
 
@@ -138,7 +144,7 @@ body {
 
 .album-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
   gap: 1.25rem;
 
   min-height: 0;
@@ -351,9 +357,12 @@ button.filter-chip {
   box-shadow: rgba(0, 0, 0, 0.35) 0 1rem 2rem;
 }
 
-.album-card:hover {
-  transform: scale(1.025) rotate(var(--hover-rot, 0deg));
-  z-index: 10;
+/* only on devices with a real mouse: on a phone, :hover would stick after a tap */
+@media (hover: hover) {
+  .album-card:hover {
+    transform: scale(1.025) rotate(var(--hover-rot, 0deg));
+    z-index: 10;
+  }
 }
 
 .album-cover {
@@ -494,7 +503,8 @@ button.filter-chip {
 .modal-content {
   position: relative;
   display: grid;
-  grid-template-columns: 720px 1fr;
+  /* cover column: 720px, but never taller than the panel (85vh) or wider than half of it */
+  grid-template-columns: min(720px, 85vh, 50%) 1fr;
   z-index: 1;
 
   height: 100%;
@@ -590,17 +600,6 @@ button.filter-chip {
 
 .pill:hover {
   background: rgba(255, 255, 255, 0.16)
-}
-
-/* Mobile layout */
-@media (max-width: 900px) {
-  .modal-content {
-    grid-template-columns: 1fr;
-  }
-
-  .modal-info {
-    padding: 0 1rem 1rem 1rem;
-  }
 }
 
 .modal-header {
@@ -724,16 +723,11 @@ button.filter-chip {
   opacity: 0.95;
 }
 
-@media (max-width: 900px) {
-  .tracklist {
-    max-height: 30vh;
-  }
-}
-
 .mood-row {
   display: flex;
   gap: 0.4rem;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  /* only wraps if they don't fit */
   align-items: center;
 }
 
@@ -1021,10 +1015,12 @@ button.filter-chip {
   opacity: 1;
 }
 
-.mood-chip:hover {
-  transform: scale(1.05) rotate(var(--hover-rot, 0deg));
-  z-index: 2;
-  opacity: 0.95;
+@media (hover: hover) {
+  .mood-chip:hover {
+    transform: scale(1.05) rotate(var(--hover-rot, 0deg));
+    z-index: 2;
+    opacity: 0.95;
+  }
 }
 
 .mood-chip:focus-visible {
@@ -1050,4 +1046,296 @@ button.filter-chip {
 
 .mood-chip[aria-pressed="true"] svg {
   color: rgba(255, 255, 255, 0.95);
+}
+
+/* ===== Small screens ===== */
+/*
+  Three sizes:
+  - above 1100px: desktop with the filter sidebar (5 covers per row, 4 below 1300px)
+  - 1100px and below: no sidebar; filters open in a drawer from the Filters
+    button, the page scrolls normally, 4 covers per row (3 below 700px, 2 below 520px)
+  - 700px and below: the album window stacks (big cover on top)
+  If you change 1100px, change COMPACT_QUERY in script.js too.
+*/
+
+/* Filters button, Done button and drawer backdrop: hidden on desktop */
+.filters-toggle,
+.filters-done,
+.filters-backdrop {
+  display: none;
+}
+
+.filters:focus {
+  outline: none;
+}
+
+@media (max-width: 1300px) {
+  :root {
+    --grid-cols: 4;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* the page scrolls like a normal web page */
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  body {
+    display: block;
+  }
+
+  /* …except while the drawer or the album window is open */
+  html.filters-open,
+  html:has(.modal.is-open) {
+    overflow: hidden;
+  }
+
+  .site-header {
+    padding: 1.5rem 1.5rem 0 1.5rem;
+  }
+
+  .layout {
+    display: block;
+    overflow: visible;
+  }
+
+  .album-grid-scroll {
+    overflow: visible;
+    padding: 1rem 1.5rem 3rem 1.5rem;
+  }
+
+  .album-grid {
+    gap: 1rem;
+  }
+
+  /* toolbar: search + Filters on top, then the count and the sort chips
+     (which scroll sideways if they don't fit) */
+  .grid-toolbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "search search filters"
+      "count  sort   sort";
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .search {
+    grid-area: search;
+    width: auto;
+    min-width: 0;
+    padding-block: 0.45rem;
+  }
+
+  .album-count {
+    grid-area: count;
+    white-space: nowrap;
+  }
+
+  .sort-options {
+    grid-area: sort;
+    min-width: 0;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sort-options .filter-chip {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .filters-toggle {
+    grid-area: filters;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: inherit;
+    font-family: var(--font-info);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .filters-toggle:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .filters-toggle svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  /* number of active filters, shown on the Filters button */
+  .filters-badge:not(:empty) {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.25rem;
+    border-radius: 1rem;
+    background: white;
+    color: black;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* the filter drawer, sliding in from the right */
+  .filters {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    width: min(340px, 88vw);
+    padding: 1.25rem 1.25rem 3rem 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--drawer-bg);
+    box-shadow: rgba(0, 0, 0, 0.5) 0 0 3rem;
+
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 240ms cubic-bezier(.2, .8, .2, 1), visibility 0s linear 240ms;
+  }
+
+  html.filters-open .filters {
+    transform: none;
+    visibility: visible;
+    transition: transform 240ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .filters-header {
+    gap: 0.5rem;
+  }
+
+  .filters-title {
+    margin-right: auto;
+  }
+
+  .filters-done {
+    display: inline-block;
+  }
+
+  .filters-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 899;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  html.filters-open .filters-backdrop {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* album window: cover left (stays put), details stacked on the right,
+     and the whole panel scrolls */
+  .modal-panel {
+    width: calc(100vw - 2rem);
+    max-height: calc(100dvh - 2rem);
+    border-radius: 2.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+
+  .modal-content {
+    grid-template-columns: 45% 1fr;
+    height: auto;
+  }
+
+  .modal-cover-wrap {
+    padding: 1.25rem;
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+
+  .modal-info {
+    padding: 1.5rem 1.5rem 2rem 0.25rem;
+  }
+
+  .modal-body-part,
+  .modal-body-part-2 {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .modal .divider-wave-v {
+    display: none;
+  }
+
+  .tracklist {
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .modal-title {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --grid-cols: 3;
+  }
+
+  .site-header {
+    padding: 1.25rem 1rem 0 1rem;
+  }
+
+  .album-grid-scroll {
+    padding: 1rem 1rem 3rem 1rem;
+  }
+
+  .album-grid {
+    gap: 0.75rem;
+  }
+
+  /* album window: big cover on top, details below */
+  .modal-panel {
+    width: calc(100vw - 1rem);
+    max-height: calc(100dvh - 1rem);
+    border-radius: 1.75rem;
+  }
+
+  .modal-content {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-cover-wrap {
+    position: static;
+    padding: 0.75rem;
+  }
+
+  .modal-info {
+    padding: 0.75rem 1.25rem 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --grid-cols: 2;
+  }
 }

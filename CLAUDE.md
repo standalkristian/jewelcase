@@ -58,13 +58,14 @@ Jewelcase/
 ## 4. How the site works
 
 ### Layout (`index.html`, `style.css`)
-- The page itself never scrolls (`html, body { overflow: hidden }`). Two areas scroll independently: the **album grid** (left, `.album-grid-scroll`) and the **filter sidebar** (right, fixed 320px, `.filters`).
+- **Desktop (wider than 1100px):** the page itself never scrolls (`html, body { overflow: hidden }`). Two areas scroll independently: the **album grid** (left, `.album-grid-scroll`) and the **filter sidebar** (right, fixed 320px, `.filters`).
+- **Small screens (1100px and below):** see "Small screens" below.
 - **Background:** a repeating radial-gradient pattern on `html` in warm brown/burgundy (`--c1: #7a613f`, `--c2: #3d0318`, `--c3: #27120c`, tile size `--s: 100px`).
 - **Header:** the "Jewelcase" logo in *Dr Sugiyama*.
 
 ### Album grid (`renderAlbums` in `script.js`)
-- 5 fixed columns of square covers, with rounded corners (`border-radius: 6.5%`), a drop shadow once the image has loaded, and a fade-in.
-- **Hover:** scales to 1.025 and tilts by a random small angle (set per hover via the `--hover-rot` CSS variable).
+- Square covers in `--grid-cols` columns (5 on desktop, fewer on smaller screens), with rounded corners (`border-radius: 6.5%`), a drop shadow once the image has loaded, and a fade-in.
+- **Hover:** scales to 1.025 and tilts by a random small angle (set per hover via the `--hover-rot` CSS variable). Only on devices with a mouse (`@media (hover: hover)`), so a tap on a phone doesn't leave a cover tilted. The mood filter buttons work the same way.
 - **Rating badge:** a small circle in the top-left corner, coloured by `getRatingColor()`. The thresholds are in that function; the colours are CSS variables in `:root` in `style.css`:
   - `10` → purple `--rating-10` (`#7f48df`)
   - `≥ 9.5` → gold `--rating-gold` (`#D4AF37`)
@@ -72,6 +73,23 @@ Jewelcase/
   - `≥ 8.0` → blue `--rating-blue` (`#29B6F6`)
   - lower, or no rating → grey `--rating-low` (`#888`)
 - **Order:** the album list is shuffled randomly on every page load (`shuffle()`), and Random is the default sort.
+
+### Small screens (the "Small screens" section at the end of `style.css`)
+Decided in December 2026 from live mockups: 2 covers per row on phones, filters in a drawer, stacked album window, and tablets work like phones.
+
+| Width | Layout | Covers per row (`--grid-cols`) |
+|---|---|---|
+| above 1300px | desktop, filter sidebar | 5 |
+| 1101–1300px | desktop, filter sidebar | 4 |
+| 701–1100px (tablet) | no sidebar, page scrolls | 4 |
+| 521–700px | no sidebar, page scrolls | 3 |
+| 520px and below (phone) | no sidebar, page scrolls | 2 |
+
+- **Page scroll:** at 1100px and below the whole page scrolls like a normal website (the header scrolls away). It's locked while the drawer or the album window is open.
+- **Toolbar:** search and a **Filters** button on the first row; the album count and the sort chips on the second (the chips scroll sideways if they don't fit). The Filters button shows the number of active filters (`#filters-badge`).
+- **Filter drawer:** the same `.filters` sidebar, slid in from the right (`html.filters-open`), with a dimmed backdrop (`#filters-backdrop`). It closes with Done, a tap on the backdrop, Escape, or when the window grows past 1100px. The JS is `setFiltersOpen()` in `init()`. Its background is `--drawer-bg`.
+- **Album window:** 1100px and below, the whole panel scrolls (the tracklist no longer has its own scrollbar) and the rows stack in one column without the wave dividers. On tablets the cover stays on the left (sticky) and details are on the right; at 700px and below the cover is on top.
+- **The 1100px breakpoint is in two places:** the media queries in `style.css` and `COMPACT_QUERY` in `script.js`. Change both together.
 
 ### Keyboard and accessibility
 - Covers, sort chips, genre/tag chips and mood buttons are all `<button>`s, so Tab reaches them and Enter or Space activates them. Buttons get their default look undone in CSS (`.album-card`, `button.filter-chip`), so they look the same as before.
@@ -117,7 +135,7 @@ In the filter sidebar, mood buttons are dark (`--c3`) when off and take the mood
 ### Album modal (`openAlbumModal`)
 - Opens when you click a cover. The cover **flies** from the grid to its position in the modal (the `.cover-fly` element, 260ms), and is then swapped for the real modal image.
 - **Panel:** near-black with a subtle repeating SVG pattern, an SVG noise overlay (`#noiseFilter` in `index.html`, blended with `mix-blend-mode: overlay`), and large rounded corners (3rem).
-- **Left:** a big cover (720px column).
+- **Left:** a big cover. The column is `min(720px, 85vh, 50%)` in `.modal-content`: 720px, but smaller on short or narrow screens so the cover is never cut off. If the cover fly animation doesn't finish (e.g. the tab was hidden), a 500ms safety timer in `openAlbumModal` shows the real cover anyway.
 - **Right:**
   - **Header:** a gem-shaped rating badge (pentagon SVG, coloured with `getRatingColor`), the artist (subtitle) and the title (*Knewave*). A zig-zag "wave" divider draws itself in underneath.
   - **Row 1:** mood icons (coloured squares that float in one after another) | vertical wave divider | Info: genre • year • type, then the runtime.
@@ -213,7 +231,6 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 
 **Code**
 - Three tracklists have a track without a readable `(m:ss)` time, so their Length sort is slightly short: Carly Rae Jepsen – EMOTION SIDE B (`"Roses 3:40"`, missing parentheses but still read), Mndsgn – Breatharian (`"Bootleg Sungazing Techniques"`, no time) and Fazer – Yamaha (`"22bhp down ()"`, empty time).
-- Not responsive: fixed 5-column grid, fixed 320px sidebar, 720px modal cover column, and the page can't scroll on small screens.
 - Hover sharpness glitch: hovering a cover makes it look slightly soft, then about a second later it snaps sharp. Likely cause: `.album-card` has `will-change: transform`, so the browser scales an already-drawn bitmap of the card during the hover zoom and only redraws it crisply once it's idle. Not investigated yet.
 
 **Git**
@@ -230,6 +247,6 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - Responsive layout for phone and tablet
 - Clean up genres and tags into a consistent vocabulary
 - Publish it online
-- Adjustable grid size: choose how many covers per row (roughly 2 to 10), with icon controls on the toolbar line next to search and sort. **Only if it can be fast, responsive and smooth.** (Claude's note: the column count can be a single CSS variable on `.album-grid`, so switching needs no re-render; a smooth resize animation is the part to prototype first.)
+- Adjustable grid size: choose how many covers per row (roughly 2 to 10), with icon controls on the toolbar line next to search and sort. **Only if it can be fast, responsive and smooth.** (Claude's note: the column count is already a single CSS variable, `--grid-cols`, so switching needs no re-render; a smooth resize animation is the part to prototype first.)
 - Sound effects: make my own and try them on the site, without them getting annoying. (Claude's note: browsers only allow sound after the first click or keypress, so it fits interactions like opening an album. A mute toggle that's remembered between visits is worth having from the start.)
 - Redesign the search bar, sort chips, and genre and tag chips. I don't like how the transparency looks and have ideas to try. (Claude's note: the toolbar colours are `--toolbar-bg` and `--toolbar-bg-focus`; the chips share `.filter-chip`.)

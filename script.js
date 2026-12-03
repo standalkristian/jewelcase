@@ -209,6 +209,9 @@ function openAlbumModal(album, anim) {
   const modal = document.getElementById("album-modal");
   const cover = document.getElementById("modal-cover");
 
+  // On small screens the panel scrolls: start each album at the top
+  modal.querySelector(".modal-panel").scrollTop = 0;
+
   // Set the real modal cover first
   cover.src = `images/${album.cover}`;
   cover.alt = `${album.artist} - ${album.title}`;
@@ -241,6 +244,16 @@ function openAlbumModal(album, anim) {
 
     document.body.appendChild(fly);
 
+    const land = () => {
+      if (!fly.isConnected) return; // already landed
+      fly.remove();
+      cover.style.visibility = "visible";
+      modal.classList.remove("is-flying"); // ✅ let modal behave normally again
+    };
+    // Safety net: if the browser skips the animation (e.g. the tab was
+    // hidden), land anyway, or the real cover would stay hidden.
+    setTimeout(land, 500);
+
     requestAnimationFrame(() => {
       const toRect = cover.getBoundingClientRect();
 
@@ -251,16 +264,7 @@ function openAlbumModal(album, anim) {
 
       // ✅ use 3d to reduce subpixel jitter
       fly.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale3d(${sx}, ${sy}, 1)`;
-
-      fly.addEventListener(
-        "transitionend",
-        () => {
-          fly.remove();
-          cover.style.visibility = "visible";
-          modal.classList.remove("is-flying"); // ✅ let modal behave normally again
-        },
-        { once: true },
-      );
+      fly.addEventListener("transitionend", land, { once: true });
     });
   }
 
@@ -550,8 +554,39 @@ async function init() {
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("is-open")) closeAlbumModal();
+    if (e.key !== "Escape") return;
+    if (modal.classList.contains("is-open")) closeAlbumModal();
+    else if (filtersAreOpen()) setFiltersOpen(false);
   });
+
+  // ----- filter drawer (small screens only) -----
+  const filtersToggle = document.getElementById("filters-toggle");
+  const filtersPanel = document.getElementById("filters");
+
+  function filtersAreOpen() {
+    return document.documentElement.classList.contains("filters-open");
+  }
+
+  function setFiltersOpen(on) {
+    document.documentElement.classList.toggle("filters-open", on);
+    filtersToggle.setAttribute("aria-expanded", on ? "true" : "false");
+    // lock the page behind the drawer, like the album window does
+    document.querySelectorAll(".site-header, .album-grid-scroll").forEach((el) => (el.inert = on));
+    if (on) filtersPanel.focus({ preventScroll: true });
+    else if (filtersPanel.contains(document.activeElement)) filtersToggle.focus({ preventScroll: true });
+  }
+
+  filtersToggle.addEventListener("click", () => setFiltersOpen(true));
+  document.getElementById("filters-done").addEventListener("click", () => setFiltersOpen(false));
+  document.getElementById("filters-backdrop").addEventListener("click", () => setFiltersOpen(false));
+
+  // Close the drawer if the window grows past the small-screen size.
+  // Keep this in step with the 1100px in "Small screens" in style.css.
+  const COMPACT_QUERY = matchMedia("(max-width: 1100px)");
+  COMPACT_QUERY.addEventListener("change", () => {
+    if (!COMPACT_QUERY.matches && filtersAreOpen()) setFiltersOpen(false);
+  });
+
   const genresEl = document.getElementById("filter-genres");
   const moodsEl = document.getElementById("filter-moods");
   const tagsEl = document.getElementById("filter-tags");
@@ -559,6 +594,7 @@ async function init() {
   const searchEl = document.getElementById("search");
   const countEl = document.getElementById("album-count");
   const sortEl = document.getElementById("sort-options");
+  const badgeEl = document.getElementById("filters-badge");
 
   const response = await fetch("data/albums.json");
   const loaded = await response.json();
@@ -660,6 +696,11 @@ async function init() {
       visible.length === total
         ? `${total} albums`
         : `${visible.length} of ${total} album${total === 1 ? "" : "s"}`;
+
+    // number of active filters, on the Filters button (small screens)
+    const active = state.genres.size + state.moods.size + state.tags.size;
+    badgeEl.textContent = active || "";
+    filtersToggle.setAttribute("aria-label", active ? `Filters, ${active} active` : "Filters");
 
     if (focusIndex >= 0) focusGroup.children[focusIndex]?.focus();
   }
