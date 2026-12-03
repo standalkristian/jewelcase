@@ -103,7 +103,26 @@ Decided in December 2026 from live mockups: 2 covers per row on phones, filters 
   - **Length** is added up from the `(m:ss)` at the end of each `tracklist` entry (`albumSeconds()`); the `runtime` text isn't used. A track without a readable time counts as 0.
   - **Recently added** uses the album's position in `albums.json` (new albums are appended at the end).
 - **Search** looks in artist, title, genre, tags (not placeholder tags) and track names. It ignores case and accents ("sergio" finds Sérgio), and every word must match somewhere ("miles blue" finds Kind Of Blue). Escape clears it. It combines with the filters (AND).
-- Tweakable: `--search-width`, `--toolbar-bg`, `--toolbar-bg-focus` in `:root`; sort chips reuse `.filter-chip`.
+- Tweakable: `--search-width`, `--toolbar-bg` (search bar fill), `--toolbar-bg-focus` (fill while typing) in `:root`; sort chips reuse `.filter-chip`.
+
+### Hand-drawn chips (`CHIP_SHAPES`, `drawChipShapes` in `script.js`)
+Genre, tag and sort chips, the search bar and the Filters button have irregular, hand-drawn-looking pill shapes with a solid fill (no transparency). Chosen in December 2026 from mockups.
+- **How it works:** each element gets an SVG (`.chip-shape`) behind its text, drawn to its exact size. A shape is a recipe, not a picture, so the ends stay round on short chips and long elements (the search bar) get long curves. Chips are redrawn after every re-render; the search bar and Filters button also redraw when their size changes (`ResizeObserver`), and everything redraws once the web fonts have loaded.
+- **Seven shapes, mixed:** each chip takes the next shape in turn, so neighbours differ. `drawAllChipShapes()` in `init()` sets which shape each group starts on; the search bar uses Soft lean.
+
+| Shape | Kind | Irregularity (`strength`) |
+|---|---|---|
+| Soft lean | smooth | 2.5 |
+| Full belly | smooth | 2.0 |
+| Lopsided | smooth | 2.1 |
+| Tilted | smooth | 1.2 |
+| Ripple | wavy | 1.0 |
+| Cloud top | wavy | 2.2 |
+| Wander | wavy | 0.7 |
+
+- **Smooth** shapes have one long curve per edge; **wavy** shapes are a list of anchor points joined by one smooth curve (more anchors = more waves). The comment above `CHIP_SHAPES` explains every number. `strength` is the irregularity: 0 = a perfect pill.
+- **Colours** in `:root`: `--chip-fill`, `--chip-fill-hover`, `--chip-fill-active`, and the pen line around a chip that's switched on (`--chip-outline-active`, `--chip-outline-width`). Inside the filter drawer on small screens the chips are a bit lighter (set on `.filters` in "Small screens").
+- Not shaped (yet): mood buttons, Clear/Done, and the tag pills in the album window.
 
 ### Filters (`matchesFilters`, `renderChips`, `renderMoodIcons`)
 - Three groups: **Mood** (icon buttons), **Genre** (text chips, from `main_genre`) and **Tags** (text chips).
@@ -249,4 +268,3 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - Publish it online
 - Adjustable grid size: choose how many covers per row (roughly 2 to 10), with icon controls on the toolbar line next to search and sort. **Only if it can be fast, responsive and smooth.** (Claude's note: the column count is already a single CSS variable, `--grid-cols`, so switching needs no re-render; a smooth resize animation is the part to prototype first.)
 - Sound effects: make my own and try them on the site, without them getting annoying. (Claude's note: browsers only allow sound after the first click or keypress, so it fits interactions like opening an album. A mute toggle that's remembered between visits is worth having from the start.)
-- Redesign the search bar, sort chips, and genre and tag chips. I don't like how the transparency looks and have ideas to try. (Claude's note: the toolbar colours are `--toolbar-bg` and `--toolbar-bg-focus`; the chips share `.filter-chip`.)

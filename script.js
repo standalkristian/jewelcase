@@ -308,6 +308,159 @@ function closeAlbumModal() {
   modalReturnFocus = null;
 }
 
+// ===== hand-drawn chip shapes =====
+// Chips, sort chips, the search bar and the Filters button get an irregular
+// pill shape, drawn as an SVG behind their text. Each shape is a recipe that's
+// redrawn for every element's size, so the ends stay round and long elements
+// (the search bar) get long curves. Every number is a fraction of the height.
+// `strength` is the irregularity: 0 = a perfect pill.
+//
+// "smooth" recipes: one long curve per edge.
+//   corners: how far each corner of the straight part sits up (−) or down (+): [top-left, top-right, bottom-right, bottom-left]
+//   top / bottom: how much each edge bulges, at its left and right part.
+//                 Top: − bulges out (up), + dips in. Bottom: + bulges out (down), − dips in.
+//   ends: width of the rounded ends [left, right]. 1 = a half circle, more = fatter, less = flatter.
+//   endTilt: moves the tip of each end up (−) or down (+) [left, right].
+//   along: where along the edge the bulges peak [first, second], 0 = left, 1 = right.
+// "wavy" recipes: anchor points joined by one smooth curve.
+//   top: anchor points along the top edge, left to right (first and last are the corners).
+//   bottom: anchor points along the bottom edge, RIGHT to left.
+//   right / left: three anchor points around each rounded end (upper, tip, lower).
+//   Every value pushes its anchor outward (+) or inward (−). More values = more waves.
+const CHIP_SHAPES = [
+  {
+    name: "Soft lean", kind: "smooth", strength: 2.5,
+    corners: [0.03, -0.02, 0.0, 0.04], top: [-0.06, -0.01], bottom: [0.02, 0.06],
+    ends: [1.0, 0.94], endTilt: [0.02, -0.02], along: [0.3, 0.7],
+  },
+  {
+    name: "Full belly", kind: "smooth", strength: 2.0,
+    corners: [0.02, 0.03, -0.01, 0.0], top: [-0.02, -0.02], bottom: [0.09, 0.07],
+    ends: [1.06, 0.92], endTilt: [-0.02, 0.03], along: [0.35, 0.65],
+  },
+  {
+    name: "Lopsided", kind: "smooth", strength: 2.1,
+    corners: [-0.01, 0.04, -0.02, 0.02], top: [-0.07, 0.03], bottom: [0.05, -0.03],
+    ends: [1.16, 0.86], endTilt: [0.05, -0.03], along: [0.25, 0.75],
+  },
+  {
+    name: "Tilted", kind: "smooth", strength: 1.2,
+    corners: [0.07, -0.05, -0.04, 0.07], top: [0.0, -0.03], bottom: [0.03, 0.0],
+    ends: [1.0, 0.98], endTilt: [0.04, -0.04], along: [0.35, 0.65],
+  },
+  {
+    name: "Ripple", kind: "wavy", strength: 1.0,
+    top: [0, 0.05, -0.03, 0.04, -0.02, 0],
+    bottom: [0, 0.04, -0.03, 0.05, -0.02, 0],
+    right: [0.03, -0.02, 0.04], left: [0.02, 0.05, -0.01],
+  },
+  {
+    name: "Cloud top", kind: "wavy", strength: 2.2,
+    top: [0, 0.06, -0.01, 0.07, -0.02, 0.05, 0],
+    bottom: [0, 0.02, -0.01, 0.03, 0],
+    right: [0.04, 0.0, 0.03], left: [0.02, 0.04, 0.0],
+  },
+  {
+    name: "Wander", kind: "wavy", strength: 0.7,
+    top: [0.03, -0.02, 0.05, -0.03, 0.04, -0.01],
+    bottom: [-0.02, 0.05, -0.03, 0.02, 0.06, -0.01],
+    right: [0.06, -0.03, 0.02], left: [-0.02, 0.03, 0.05],
+  },
+];
+
+const unitVec = (a, b) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
+  return [dx / d, dy / d];
+};
+const offsetPt = (p, dir, m) => [p[0] + dir[0] * m, p[1] + dir[1] * m];
+const svgPt = (p) => p.map((v) => v.toFixed(2)).join(" ");
+
+function smoothShapePath(w, h, s) {
+  const S = s.strength;
+  const r = h / 2, k = 0.5523; // k: how round the ends are drawn (0.5523 ≈ a true circle)
+  const xL = r, xR = w - r, len = Math.max(0, xR - xL);
+  const f = Math.min(1, len / (1.5 * h)) * S; // calmer on very short chips
+  const ends = s.ends.map((e) => 1 + (e - 1) * S);
+  const endTilt = s.endTilt.map((t) => t * S);
+  const [tl, tr, br, bl] = s.corners.map((v) => v * h * f);
+
+  const TL = [xL, tl], TR = [xR, tr], BR = [xR, h + br], BL = [xL, h + bl];
+  const tC1 = [xL + len * s.along[0], s.top[0] * h * f];
+  const tC2 = [xL + len * s.along[1], s.top[1] * h * f];
+  const bC1 = [xL + len * s.along[1], h + s.bottom[1] * h * f];
+  const bC2 = [xL + len * s.along[0], h + s.bottom[0] * h * f];
+
+  // right end: TR -> tip -> BR, joined smoothly to the edges
+  const rx = r * ends[1];
+  const tipR = [Math.max(TR[0], BR[0]) + rx, h / 2 + endTilt[1] * h];
+  const rc1 = offsetPt(TR, unitVec(tC2, TR), k * rx);
+  const rc2 = [tipR[0], tipR[1] - k * (tipR[1] - TR[1])];
+  const rc3 = [tipR[0], tipR[1] + k * (BR[1] - tipR[1])];
+  const rc4 = offsetPt(BR, unitVec(bC1, BR), k * rx);
+
+  // left end: BL -> tip -> TL
+  const lx = r * ends[0];
+  const tipL = [Math.min(TL[0], BL[0]) - lx, h / 2 + endTilt[0] * h];
+  const lc1 = offsetPt(BL, unitVec(bC2, BL), k * lx);
+  const lc2 = [tipL[0], tipL[1] + k * (BL[1] - tipL[1])];
+  const lc3 = [tipL[0], tipL[1] - k * (tipL[1] - TL[1])];
+  const lc4 = offsetPt(TL, unitVec(tC1, TL), k * lx);
+
+  const P = svgPt;
+  return `M ${P(TL)} C ${P(tC1)}, ${P(tC2)}, ${P(TR)} C ${P(rc1)}, ${P(rc2)}, ${P(tipR)} ` +
+    `C ${P(rc3)}, ${P(rc4)}, ${P(BR)} C ${P(bC1)}, ${P(bC2)}, ${P(BL)} ` +
+    `C ${P(lc1)}, ${P(lc2)}, ${P(tipL)} C ${P(lc3)}, ${P(lc4)}, ${P(TL)} Z`;
+}
+
+function wavyShapePath(w, h, s) {
+  const S = s.strength;
+  const r = h / 2, len = Math.max(0, w - h);
+  const f = Math.min(1, len / (1.5 * h)) * S; // edges: calmer on very short chips
+  const pts = [];
+
+  s.top.forEach((o, i) => pts.push([r + (len * i) / (s.top.length - 1), -o * h * f]));
+  [-45, 0, 45].forEach((deg, i) => {
+    const a = (deg * Math.PI) / 180, rr = r + s.right[i] * h * S;
+    pts.push([w - r + rr * Math.cos(a), r + rr * Math.sin(a)]);
+  });
+  s.bottom.forEach((o, i) => pts.push([w - r - (len * i) / (s.bottom.length - 1), h + o * h * f]));
+  [135, 180, 225].forEach((deg, i) => {
+    const a = (deg * Math.PI) / 180, rr = r + s.left[i] * h * S;
+    pts.push([r + rr * Math.cos(a), r + rr * Math.sin(a)]);
+  });
+
+  // one smooth curve through every anchor: each curve's handles follow the
+  // direction from the previous anchor to the next, sized to the gap
+  const T = 0.35, n = pts.length;
+  let d = `M ${svgPt(pts[0])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const gap = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+    d += ` C ${svgPt(offsetPt(p1, unitVec(p0, p2), gap * T))}, ${svgPt(offsetPt(p2, unitVec(p3, p1), gap * T))}, ${svgPt(p2)}`;
+  }
+  return d + " Z";
+}
+
+// Draw shapes behind a list of elements. `first` picks which shape the first
+// element gets; the rest take the next shape in turn, so neighbours differ.
+// All sizes are read first, then all shapes written, so the page lays out once.
+function drawChipShapes(elements, first = 0) {
+  const els = [...elements];
+  const sizes = els.map((el) => [el.offsetWidth, el.offsetHeight]);
+  els.forEach((el, i) => {
+    const [w, h] = sizes[i];
+    el.querySelector(":scope > .chip-shape")?.remove();
+    if (!w || !h) return; // not laid out (e.g. hidden): nothing to draw
+
+    const shape = CHIP_SHAPES[(first + i) % CHIP_SHAPES.length];
+    const d = shape.kind === "wavy" ? wavyShapePath(w, h, shape) : smoothShapePath(w, h, shape);
+    el.insertAdjacentHTML(
+      "afterbegin",
+      `<svg class="chip-shape" width="${w}" height="${h}" aria-hidden="true"><path d="${d}"/></svg>`,
+    );
+  });
+}
+
 // ===== filtering logic =====
 // OR within group, AND across groups
 
@@ -702,8 +855,30 @@ async function init() {
     badgeEl.textContent = active || "";
     filtersToggle.setAttribute("aria-label", active ? `Filters, ${active} active` : "Filters");
 
+    drawAllChipShapes();
+
     if (focusIndex >= 0) focusGroup.children[focusIndex]?.focus();
   }
+
+  // Which shape each group starts on (see CHIP_SHAPES), so the first chips of
+  // different groups don't all match. The search bar uses shape 0 (Soft lean).
+  const searchBox = searchEl.closest(".search");
+
+  function drawAllChipShapes() {
+    drawChipShapes([searchBox], 0);
+    drawChipShapes([filtersToggle], 4);
+    drawChipShapes(sortEl.children, 1);
+    drawChipShapes(genresEl.children, 0);
+    drawChipShapes(tagsEl.children, 3);
+  }
+
+  // The search bar and Filters button aren't rebuilt, but their size can
+  // change (window width, fonts loading), so also redraw them when it does.
+  new ResizeObserver(() => drawChipShapes([searchBox], 0)).observe(searchBox);
+  new ResizeObserver(() => drawChipShapes([filtersToggle], 4)).observe(filtersToggle);
+
+  // Chip widths change once the web fonts arrive: redraw them then.
+  document.fonts.ready.then(drawAllChipShapes);
 
   searchEl.addEventListener("input", () => {
     state.query = searchEl.value;

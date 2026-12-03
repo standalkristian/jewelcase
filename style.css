@@ -41,10 +41,19 @@
 
   /* Toolbar above the grid (search, album count, sort) */
   --search-width: 300px;
-  --toolbar-bg: rgba(0, 0, 0, 0.45);
+  --toolbar-bg: #140c09;
   /* search box background */
-  --toolbar-bg-focus: rgba(0, 0, 0, 0.6);
+  --toolbar-bg-focus: #000;
   /* search box while typing */
+
+  /* Hand-drawn chips (genre, tags, sort, Filters button). The shapes
+     themselves are CHIP_SHAPES in script.js. */
+  --chip-fill: #140c09;
+  --chip-fill-hover: #23160f;
+  --chip-fill-active: #000;
+  --chip-outline-active: rgba(255, 255, 255, 0.75);
+  /* the pen line around a chip that's switched on */
+  --chip-outline-width: 1.5px;
 
   /* Keyboard focus ring on covers and chips. Only shows when you use Tab,
      never on mouse clicks (that's what :focus-visible does). */
@@ -218,18 +227,39 @@ body {
   font-family: var(--font-info);
   font-size: 0.8rem;
   padding: 0.25rem 0.5rem;
-  background: rgba(0, 0, 0, 0.6);
-  border-radius: 0.25rem;
+  background: none;
+  /* the background is the hand-drawn shape (.chip-shape) */
+  position: relative;
+  isolation: isolate;
   cursor: pointer;
   user-select: none;
 }
 
-.filter-chip:hover {
-  background: rgba(0, 0, 0, 0.7);
+/* ===== Hand-drawn shapes behind chips, the search bar and the Filters button =====
+   Drawn by drawChipShapes() in script.js; the colours are --chip-* in :root. */
+.chip-shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.filter-chip.is-active {
-  background: rgba(0, 0, 0, 1);
+.chip-shape path {
+  fill: var(--chip-fill);
+  stroke: none;
+  transition: fill 120ms ease;
+}
+
+.filter-chip:hover>.chip-shape path {
+  fill: var(--chip-fill-hover);
+}
+
+.filter-chip.is-active>.chip-shape path {
+  fill: var(--chip-fill-active);
+  stroke: var(--chip-outline-active);
+  stroke-width: var(--chip-outline-width);
 }
 
 /* ===== Grid toolbar: search, album count, sort ===== */
@@ -248,18 +278,21 @@ body {
   gap: 0.45rem;
   width: var(--search-width);
   padding: 0.35rem 0.6rem;
-  border-radius: 0.25rem;
-  background: var(--toolbar-bg);
+  position: relative;
+  isolation: isolate;
   color: rgba(255, 255, 255, 0.6);
   cursor: text;
-  transition: background 120ms ease;
 }
 
-.search:focus-within {
-  background: var(--toolbar-bg-focus);
+.search>.chip-shape path {
+  fill: var(--toolbar-bg);
 }
 
-.search svg {
+.search:focus-within>.chip-shape path {
+  fill: var(--toolbar-bg-focus);
+}
+
+.search svg:not(.chip-shape) {
   flex: none;
   width: 15px;
   height: 15px;
@@ -1158,8 +1191,10 @@ button.filter-chip {
     gap: 0.4rem;
     padding: 0.45rem 0.7rem;
     border: 0;
-    border-radius: 0.25rem;
-    background: rgba(0, 0, 0, 0.6);
+    background: none;
+    /* the background is the hand-drawn shape */
+    position: relative;
+    isolation: isolate;
     color: inherit;
     font-family: var(--font-info);
     font-size: 0.8rem;
@@ -1171,7 +1206,7 @@ button.filter-chip {
     outline-offset: var(--focus-ring-offset);
   }
 
-  .filters-toggle svg {
+  .filters-toggle svg:not(.chip-shape) {
     width: 15px;
     height: 15px;
     fill: none;
@@ -1207,6 +1242,10 @@ button.filter-chip {
     overscroll-behavior: contain;
     background: var(--drawer-bg);
     box-shadow: rgba(0, 0, 0, 0.5) 0 0 3rem;
+
+    /* the drawer is almost as dark as the chips, so chips are a bit lighter in here */
+    --chip-fill: #33201a;
+    --chip-fill-hover: #43291f;
 
     transform: translateX(100%);
     visibility: hidden;
