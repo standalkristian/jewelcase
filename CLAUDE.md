@@ -204,7 +204,6 @@ Found in a review in December 2026. Nothing here has been fixed yet. Discuss bef
 - The staggered mood float-in delays only cover 9 icons, but there are 11 moods.
 
 **Git**
-- The last commit (21 Feb 2026) is older than recent changes to the code, data and covers. Check `git status` and commit before starting new work.
 - `cardd-redesign` is a leftover branch with a typo in the name.
 
 ---
