@@ -225,3 +225,5 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - Clean up genres and tags into a consistent vocabulary
 - Publish it online
 - Adjustable grid size: choose how many covers per row (roughly 2 to 10), with icon controls on the toolbar line next to search and sort. **Only if it can be fast, responsive and smooth.** (Claude's note: the column count can be a single CSS variable on `.album-grid`, so switching needs no re-render; a smooth resize animation is the part to prototype first.)
+- Sound effects: make my own and try them on the site, without them getting annoying. (Claude's note: browsers only allow sound after the first click or keypress, so it fits interactions like opening an album. A mute toggle that's remembered between visits is worth having from the start.)
+- Redesign the search bar, sort chips, and genre and tag chips. I don't like how the transparency looks and have ideas to try. (Claude's note: the toolbar colours are `--toolbar-bg` and `--toolbar-bg-focus`; the chips share `.filter-chip`.)
