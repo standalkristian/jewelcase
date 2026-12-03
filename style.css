@@ -51,9 +51,7 @@
   --chip-fill: #140c09;
   --chip-fill-hover: #23160f;
   --chip-fill-active: #000;
-  --chip-outline-active: rgba(255, 255, 255, 0.75);
-  /* the pen line around a chip that's switched on */
-  --chip-outline-width: 1.5px;
+  /* a chip that's switched on */
 
   /* Keyboard focus ring on covers and chips. Only shows when you use Tab,
      never on mouse clicks (that's what :focus-visible does). */
@@ -258,8 +256,6 @@ body {
 
 .filter-chip.is-active>.chip-shape path {
   fill: var(--chip-fill-active);
-  stroke: var(--chip-outline-active);
-  stroke-width: var(--chip-outline-width);
 }
 
 /* ===== Grid toolbar: search, album count, sort ===== */
