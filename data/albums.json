@@ -77,11 +77,11 @@
     "rating": 9.4,
     "runtime": "23 tracks, 1 hour and 36 mintues",
     "tags": [
-      "Nu-disco",
+      "Nu Disco",
       "Funk",
-      "Psychodelic Pop",
+      "Psychedelic Pop",
       "Soul",
-      "Alternativ Dance",
+      "Alternative Dance",
       "Indie Pop"
     ],
     "mood": [
@@ -126,9 +126,9 @@
     "tags": [
       "French House",
       "Disco",
-      "Nu-disco",
+      "Nu Disco",
       "House",
-      "Electro-funk",
+      "Electro Funk",
       "Classic",
       "Iconic"
     ],
@@ -163,11 +163,11 @@
     "rating": 10,
     "runtime": "18 tracks, 1 hours and 4 minutes",
     "tags": [
-      "Nu-disco",
+      "Nu Disco",
       "Funk",
-      "Psychodelic Pop",
+      "Psychedelic Pop",
       "Soul",
-      "Alternativ Dance",
+      "Alternative Dance",
       "Indie Pop"
     ],
     "mood": [
@@ -241,7 +241,7 @@
       "Indie",
       "Alternative",
       "Rock",
-      "Meloncholy",
+      "Melancholy",
       "Inspiring",
       "Relaxing",
       "Sad",
@@ -359,7 +359,7 @@
       "Electronic",
       "Dark",
       "Brooding",
-      "Meloncholy",
+      "Melancholy",
       "Ambient",
       "Complex",
       "City Night",
@@ -408,7 +408,7 @@
     "runtime": "10 tracks, 44 minutes and 42 seconds",
     "tags": [
       "Sad",
-      "Meloncholy",
+      "Melancholy",
       "Emotional",
       "Personal",
       "Raw",
@@ -504,7 +504,7 @@
       "Soul",
       "Soulful",
       "Emotional",
-      "Hiphop",
+      "Hip Hop",
       "Personal",
       "Bare",
       "Intimate",
@@ -639,9 +639,9 @@
     "tags": [
       "Indie Pop",
       "Pop",
-      "AlternativPop",
+      "Alternative Pop",
       "Dream Pop",
-      "Electropop",
+      "Electro Pop",
       "All-star",
       "Emotional",
       "Upbeat"
@@ -741,11 +741,11 @@
     "rating": 9.5,
     "runtime": "12 tracks, 51 mintues and 45 seconds",
     "tags": [
-      "Nu-disco",
+      "Nu Disco",
       "Funk",
-      "Psychodelic Pop",
+      "Psychedelic Pop",
       "Soul",
-      "Alternativ Dance",
+      "Alternative Dance",
       "Indie Pop"
     ],
     "mood": [
@@ -778,7 +778,7 @@
     "rating": 9.5,
     "runtime": "8 tracks, 27 minutes and 41 seconds",
     "tags": [
-      "BubblegumPop",
+      "Bubblegum Pop",
       "Energetic",
       "Upbeat",
       "Poppy",
@@ -945,7 +945,7 @@
       "Spiritual",
       "Jazz",
       "Stoner",
-      "Skater"
+      "Skate"
     ],
     "mood": [
       "Relax",
@@ -984,12 +984,13 @@
     "tags": [
       "Cosmic Jazz",
       "Rock",
-      "Experminetal",
+      "Experimental",
       "Beats",
       "Electronic",
       "Toronto",
       "Contemporary",
-      "Indie/Alternative",
+      "Indie",
+      "Alternative",
       "Peaceful",
       "Laid-back"
     ],
@@ -1039,7 +1040,7 @@
       "Experimental",
       "Genre-blending",
       "Playful",
-      "Skater"
+      "Skate"
     ],
     "mood": [
       "Allstar",
@@ -1076,8 +1077,8 @@
     "runtime": "15 tracks, 1 hour and 1 minute",
     "tags": [
       "Downtempo",
-      "Jazz-Hop",
-      "HipHop",
+      "Jazz Rap",
+      "Hip Hop",
       "Smooth",
       "Chill",
       "Warm",
@@ -1126,7 +1127,7 @@
       "Progressive Pop",
       "BassaNova",
       "Synth-Pop",
-      "IndieRock",
+      "Indie Rock",
       "Experimental Pop",
       "Experimental",
       "Complex",
@@ -1167,11 +1168,11 @@
     "rating": 10,
     "runtime": "17 tracks, 1 hour",
     "tags": [
-      "HipHop",
+      "Hip Hop",
       "Avant-garde",
       "Soul",
       "Pop",
-      "Psychodelic Pop",
+      "Psychedelic Pop",
       "Iconic",
       "Genre-blending",
       "Contemporary",
@@ -1212,7 +1213,7 @@
     "cover": "mndsgn-breatharian.jpg",
     "type": "Album",
     "release_year": 2013,
-    "main_genre": "Hip hop",
+    "main_genre": "Hip Hop",
     "rating": 9,
     "runtime": "15 tracks, 25 minutes and 51 seconds",
     "tags": [
@@ -1358,12 +1359,12 @@
     "cover": "bark-psychosis-hex.jpg",
     "type": "Album",
     "release_year": 1994,
-    "main_genre": "Post rock",
+    "main_genre": "Post Rock",
     "rating": 9,
     "runtime": "7 tracks, 51 minutes 18 seconds",
     "tags": [
       "Rock",
-      "Alternativ Rock",
+      "Alternative Rock",
       "Experimental",
       "Atmospheric",
       "Creative",
@@ -1401,7 +1402,7 @@
     "tags": [
       "Indie Pop",
       "Pop",
-      "Alternativ Pop",
+      "Alternative Pop",
       "Dream Pop",
       "Electro Pop",
       "Live"
@@ -1477,12 +1478,12 @@
     "cover": "talk-talk-laughing-stock.jpg",
     "type": "Album",
     "release_year": 1991,
-    "main_genre": "Post rock",
+    "main_genre": "Post Rock",
     "rating": 10,
     "runtime": "6 tracks, 42 minutes and 47 seconds",
     "tags": [
       "Rock",
-      "Alternativ Rock",
+      "Alternative Rock",
       "Experimental",
       "Avant-garde",
       "Introspective",
@@ -1495,7 +1496,7 @@
       "City Night",
       "Deep",
       "Dark",
-      "Meloncholy",
+      "Melancholy",
       "Sad",
       "Psychedelic",
       "Fusion",
@@ -1643,7 +1644,7 @@
     "tags": [
       "Disco",
       "Funk",
-      "SoftRock",
+      "Soft Rock",
       "Genre-blending",
       "Classic",
       "Masterful",
@@ -1881,7 +1882,7 @@
     "cover": "navy-blue-ways-of-knowing.jpg",
     "type": "Album",
     "release_year": 2023,
-    "main_genre": "Hip hop",
+    "main_genre": "Hip Hop",
     "rating": 8.8,
     "runtime": "13 tracks, 37 minutes and 11 seconds",
     "tags": [
@@ -1959,7 +1960,7 @@
       "Inspiring",
       "Walks",
       "City Night",
-      "Progrssive House",
+      "Progressive House",
       "IDM",
       "Jazz",
       "Fusion"
@@ -1986,12 +1987,12 @@
     "cover": "do-make-say-think-goodbye-enemy-airship-the-landlord-is-dead.jpg",
     "type": "Album",
     "release_year": 2000,
-    "main_genre": "Post-rock",
+    "main_genre": "Post Rock",
     "rating": 9.1,
     "runtime": "7 tracks, 48 minutes and 38 seconds",
     "tags": [
       "Atmospheric",
-      "Meloncholy",
+      "Melancholy",
       "Walks",
       "Dynamic",
       "Textural",
@@ -2051,7 +2052,7 @@
     "tags": [
       "Harsh",
       "Cool",
-      "Grundgy",
+      "Grungy",
       "Hard",
       "House",
       "Electro House",
@@ -2088,7 +2089,7 @@
     "rating": 8.8,
     "runtime": "12 tracks, 43 minutes and 21 seconds",
     "tags": [
-      "Nu jazz",
+      "Nu Jazz",
       "Hip Hop",
       "Instrumental Hip Hop",
       "Easy",
@@ -2127,15 +2128,37 @@
     "cover": "butcher-brown-butcher-brown-presents-triple-trey-(instrumentals).jpg",
     "type": "Album",
     "release_year": 2022,
-    "main_genre": "Jazz",
+    "main_genre": "Hip Hop",
     "rating": 8.7,
+    "runtime": "12 tracks, 36 minutes and 17 seconds",
     "tags": [
-      "Hip Hop",
+      "Jazz",
       "Easy Listen",
-      "Playful"
+      "Playful",
+      "Instrumental",
+      "Live",
+      "Chill",
+      "Groovy",
+      "Funk"
     ],
     "mood": [
-      "placeholder"
+      "Hearth",
+      "Focus",
+      "Work"
+    ],
+    "tracklist": [
+      "Triple Trey – Intro / How Much A Dollar Cost (1:16)",
+      "Freeze Me - Instrumental (3:45)",
+      "Liquid Light - Instrumental (4:16)",
+      "Lawd Why - Instrumental (3:25)",
+      "Git Along - Instrumental (3:43)",
+      "777 - Intro / Instrumental (2:06)",
+      "777 - Instrumental (2:54)",
+      "777 - Outro / Instrumental (1:15)",
+      "Breevin’ - Instrumental (3:24)",
+      "Cusian - Instrumental (3:35)",
+      "Unbelievable - Instrumental (3:49)",
+      "Triple Trey - Outro / How Much A Dollar Cost (2:43)"
     ]
   },
   {
@@ -2146,14 +2169,37 @@
     "release_year": 2020,
     "main_genre": "Drum & Bass",
     "rating": 8.7,
+    "runtime": "11 tracks, 49 minutes and 43 seconds",
     "tags": [
       "Progressive House",
       "Electronic",
       "Futuristic",
-      "Inspiring"
+      "Inspiring",
+      "Energetic",
+      "Exciting",
+      "Catchy",
+      "Melodic",
+      "Pop",
+      ""
     ],
     "mood": [
-      "placeholder"
+      "Dance",
+      "Walk",
+      "Work",
+      "Workout"
+    ],
+    "tracklist": [
+      "Air I Breathe - Sub Focus & Wilkinson (4:10)",
+      "Enter Night - Sub Focus & Wilkinson (3:57)",
+      "Illuminate - Sub Focus & Wilkinson (2:59)",
+      "Freedom - Sub Focus & Wilkinson (4:02)",
+      "Turn The Lights Off - Sub Focus & Wilkinson (3:48)",
+      "Just Hold On - Sub Focus & Wilkinson (4:59)",
+      "Ray Of Sun - Sub Focus & Wilkinson (5:31)",
+      "Alone - Sub Focus & Wilkinson (5:26)",
+      "Time - Sub Focus & Wilkinson (5:09)",
+      "Stratus - Sub Focus & Wilkinson (4:06)",
+      "In Bloom - Sub Focus & Wilkinson (5:31)"
     ]
   },
   {
@@ -2164,16 +2210,34 @@
     "release_year": 2024,
     "main_genre": "Pop",
     "rating": 8.2,
+    "runtime": "13 tracks, 36 minutes and 45 seconds",
     "tags": [
-      "Pop",
-      "Alternativ Pop",
+      "Alternative Pop",
       "Pop Rock",
       "Poppy",
       "Alternative",
-      "80s"
+      "80s",
+      "Retro",
+      "Emotional"
     ],
     "mood": [
-      "placeholder"
+      "Dance",
+      "Hearth"
+    ],
+    "tracklist": [
+      "Found Heaven (2:57)",
+      "Never Ending Song (2:34)",
+      "Fainted Love (2:50)",
+      "Lonely Dancers (2:28)",
+      "Alley Rose (3:28)",
+      "The Final Fight (2:09)",
+      "Miss You (2:23)",
+      "Bourgeoisieses (2:31)",
+      "Forever With Me (3:35)",
+      "Eye Of The Night (2:21)",
+      "Boys & Girls (2:22)",
+      "Killing Me (3:24)",
+      "Winner (3:36)"
     ]
   },
   {
@@ -2184,6 +2248,7 @@
     "release_year": 2022,
     "main_genre": "Electronic",
     "rating": 8.6,
+    "runtime": "12 tracks, 36 minutes and 23 seconds",
     "tags": [
       "Pop",
       "Nu Jazz",
@@ -2195,7 +2260,22 @@
       "Emotional"
     ],
     "mood": [
-      "placeholder"
+      "Relax",
+      "Walk"
+    ],
+    "tracklist": [
+      "In My Head - Intro (0:42)",
+      "Feelwitchu (3:13)",
+      "Doors (3:24)",
+      "Slow Dance (3:14)",
+      "Iron (3:36)",
+      "Leaves (4:34)",
+      "Get Gone (3:06)",
+      "Reallywanna (4:07)",
+      "Torn (4:02)",
+      "Secret - Interlude (0:19)",
+      "Nine Lives (3:44)",
+      "Figure Eights (2:17)"
     ]
   },
   {
@@ -2205,7 +2285,8 @@
     "type": "Album",
     "release_year": 2024,
     "main_genre": "Indie Rock",
-    "rating": 8.5,
+    "rating": 8.4,
+    "runtime": "11 tracks, 45 minutes and 57 seconds",
     "tags": [
       "Indie",
       "Alternative",
@@ -2219,7 +2300,21 @@
       "Vancouver"
     ],
     "mood": [
-      "placeholder"
+      "Hearth",
+      "Dance"
+    ],
+    "tracklist": [
+      "Every Little Thing (3:49)",
+      "Yasmina (3:45)",
+      "Am I Your Girl (4:14)",
+      "Little Dive (4:04)",
+      "Outta Here (5:21)",
+      "Did You Love Somebody (4:09)",
+      "St. Mark's Funny Feeling (4:20)",
+      "Magpie (4:01)",
+      "Nowhere Next To Me (4:12)",
+      "Wax & Wane (4:12)",
+      "Your Long Black Hair (3:46)"
     ]
   },
   {
@@ -2228,17 +2323,42 @@
     "cover": "green-house-a-host-for-all-kinds-of-life.jpg",
     "type": "Album",
     "release_year": 2023,
-    "main_genre": "Electronic",
-    "rating": 8.5,
+    "main_genre": "Ambient",
+    "rating": 9.5,
+    "runtime": "10 tracks, 37 minutes and 19 seconds",
     "tags": [
-      "Ambient",
+      "Electronic",
       "Experimental",
       "Calm",
       "Relaxing",
-      "Inspiring"
+      "Inspiring",
+      "Textural",
+      "Introspective",
+      "Natural",
+      "Organic",
+      "Evolving",
+      "Dreamy",
+      "Peaceful"
     ],
     "mood": [
-      "placeholder"
+      "Focus",
+      "Hearth",
+      "Relax",
+      "Sleep",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "Coquina (4:47)",
+      "Lichen Maps (3:20)",
+      "Desire Path (4:03)",
+      "Castle Song (2:53)",
+      "Far More Other (3:14)",
+      "Luna Clipper (3:41)",
+      "Ferndell Shade (3:53)",
+      "A Host for All Kinds of Life (3:59)",
+      "Everything Is Okay (4:40)",
+      "Many Years Later (2:45)"
     ]
   },
   {
@@ -2248,15 +2368,43 @@
     "type": "Album",
     "release_year": 2022,
     "main_genre": "Jazz",
-    "rating": 8.5,
+    "rating": 8.8,
+    "runtime": "15 tracks, 48 minutes and 40 seconds",
     "tags": [
       "Electronic",
       "Energetic",
-      "Summery",
-      "Playfull"
+      "Summer",
+      "Sunny",
+      "Playful",
+      "Beats",
+      "Instrumental",
+      "Live",
+      "Chill",
+      "African"
     ],
     "mood": [
-      "placeholder"
+      "Hearth",
+      "Walk",
+      "Work",
+      "Workout",
+      "Dance"
+    ],
+    "tracklist": [
+      "Tojo (3:59)",
+      "Blue Robe (pt.i) (0:38)",
+      "Ewà Inú (6:41)",
+      "Age Of Ascent (4:58)",
+      "Dide O (4:11)",
+      "Soul Searching (3:35)",
+      "We Give Thanks (3:40)",
+      "Those Good Times (4:13)",
+      "Reprise (0:28)",
+      "War Dance (5:38)",
+      "Interlude (1:59)",
+      "Home (2:07)",
+      "Something's Going On (5:12)",
+      "Outro (0:48)",
+      "Blue Robe (pt.ii) (0:26)"
     ]
   },
   {
@@ -2266,7 +2414,8 @@
     "type": "Album",
     "release_year": 2019,
     "main_genre": "R&B",
-    "rating": 8.5,
+    "rating": 8.7,
+    "runtime": "13 tracks, 41 minutes and 17 seconds",
     "tags": [
       "Hip Hop",
       "Soul",
@@ -2276,7 +2425,27 @@
       "Old School"
     ],
     "mood": [
-      "placeholder"
+      "Hearth",
+      "Dance",
+      "Spicy",
+      "Walk",
+      "Work",
+      "Romantic"
+    ],
+    "tracklist": [
+      "Obituaries (feat. Shafiq Husayn) (2:20)",
+      "Beauty & Essex (feat. Daniel Caesar & Unknown Mortal Orchestra) (4:37)",
+      "On Sight (4:09)",
+      "Shibuya (feat. Syd) (2:16)",
+      "Apartment (feat. Benny Sings) (3:04)",
+      "Gidget (feat. Anderson .Paak & T.Nava) (3:39)",
+      "RENE (feat. Callum Connor) (2:30)",
+      "Time (feat. Mac Miller & Kali Uchis) (3:30)",
+      "Cut Me a Break (feat. T.I.) (1:56)",
+      "Eternal Light (feat. Chronixx) (3:13)",
+      "Oslo (feat. Callum Connor & T.Nava) (3:34)",
+      "Lester Diamond (2:47)",
+      "The Rivington (feat. Conway, Westside Gunn & Joyce Wrice) (3:36)"
     ]
   },
   {
@@ -2286,7 +2455,8 @@
     "type": "Album",
     "release_year": 2011,
     "main_genre": "Trance",
-    "rating": 8.5,
+    "rating": 8.9,
+    "runtime": "15 tracks, 1 hour and 16 minutes",
     "tags": [
       "Progressive",
       "Trance",
@@ -2294,10 +2464,35 @@
       "Electronic",
       "Big",
       "Ambient",
-      "Driving"
+      "Driving",
+      "Emotional",
+      "Catchy",
+      "Dynamic",
+      "Exciting",
+      "Synth"
     ],
     "mood": [
-      "placeholder"
+      "Dance",
+      "Work",
+      "Workout",
+      "Walk"
+    ],
+    "tracklist": [
+      "Filmic - Original Mix (3:49)",
+      "Alchemy - Original Mix (5:17)",
+      "Sun & Moon - Original Mix (5:26)",
+      "You Got To Go - Original Mix (5:34)",
+      "Black Room Boy - Original Mix (6:10)",
+      "Giving It Out - Original Mix (3:53)",
+      "On My Way To Heaven - Original Mix (5:58)",
+      "Prelude - Original Mix (5:45)",
+      "Sun In Your Eyes - Original Mix (4:51)",
+      "Love Is Not Enough - Original Mix (6:33)",
+      "Every Little Beat - Original Mix (6:01)",
+      "Sweetest Heart - Original Mix (3:36)",
+      "Thing Called Love - Original Mix (5:29)",
+      "Only A Few Things - Original Mix (5:03)",
+      "Eternal - Original Mix (2:53)"
     ]
   },
   {
@@ -2308,17 +2503,35 @@
     "release_year": 2023,
     "main_genre": "Jazz",
     "rating": 8.5,
+    "runtime": "12 tracks, 37 minutes and 15 seconds",
     "tags": [
       "Hip Hop",
       "Dub",
       "Experimental",
       "Funky",
       "Jazzy",
-      "Experimental",
-      "Moody"
+      "Moody",
+      "Laid-back",
+      "Chill"
     ],
     "mood": [
-      "placeholder"
+      "Focus",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "El Cielo (4:20)",
+      "Monotrondesire (3:39)",
+      "Gemini (2:16)",
+      "Tangram (3:10)",
+      "Joomangi (2:42)",
+      "Flutterby (1:12)",
+      "Velvet Stream (5:16)",
+      "Idly and Curry (2:54)",
+      "Vicious Circles / Hope (6:02)",
+      "Interlude (0:33)",
+      "Ni No Kuni (3:39)",
+      "Patience (1:26)"
     ]
   },
   {
@@ -2327,18 +2540,37 @@
     "cover": "nate-mercereau-sundays.jpg",
     "type": "Album",
     "release_year": 2021,
-    "main_genre": "Electronic",
+    "main_genre": "Ambient",
     "rating": 8.5,
+    "runtime": "10 tracks, 58 minutes and 34 seconds",
     "tags": [
-      "Ambient",
+      "Electronic",
       "Jazz",
-      "Ambient",
       "Complex",
       "Relaxing",
-      "Evolving"
+      "Evolving",
+      "Textural",
+      "Live",
+      "Synth"
     ],
     "mood": [
-      "placeholder"
+      "Hearth",
+      "Focus",
+      "Relax",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "Shared Reality (4:20)",
+      "Start With You (8:23)",
+      "Every Moment Is The First And Last (5:44)",
+      "Absolute Sensitivity (6:04)",
+      "Immersed In The Going (7:19)",
+      "I've Got What I Need (4:54)",
+      "Truly Loving It (10:31)",
+      "It's Happening Again (5:19)",
+      "...I've Always Been Here (4:17)",
+      "Access Point (1:39)"
     ]
   },
   {
@@ -2348,12 +2580,42 @@
     "type": "Album",
     "release_year": 2007,
     "main_genre": "Drum & Base",
-    "rating": 8.4,
+    "rating": 9,
+    "runtime": "14 tracks, 1 hour and 13 minutes",
     "tags": [
-      "Electro House"
+      "Electro House",
+      "Electronic",
+      "Energetic",
+      "Epic",
+      "Hard",
+      "Beats",
+      "Driving",
+      "Hip Hop",
+      "Vibes",
+      "Emotional"
     ],
     "mood": [
-      "placeholder"
+      "Allstar",
+      "Dance",
+      "Walk",
+      "Work",
+      "Workout"
+    ],
+    "tracklist": [
+      "Prelude (0:52)",
+      "Slam (5:44)",
+      "Plasticworld (Ft. Fats & TC) (6:21)",
+      "Fasten Your Seatbelt (Ft. The Freestylers) (6:38)",
+      "Through The Loop (6:13)",
+      "Sounds Of Life (Ft. Jasmine Yee) (5:21)",
+      "Girl In The Fire (4:53)",
+      "Tarantula - Original Mix (5:31)",
+      "Out Here (6:07)",
+      "Hold Your Colour (5:28)",
+      "The Terminal (5:42)",
+      "Streamline (5:23)",
+      "Blood Sugar - Original Mix (5:15)",
+      "Axel Grinder - Original Mix (4:09)"
     ]
   },
   {
@@ -2362,13 +2624,40 @@
     "cover": "the-1975-a-brief-inquiry-into-online-relationships.jpg",
     "type": "Album",
     "release_year": 2018,
-    "main_genre": "Indie/Alternative",
+    "main_genre": "Alternative",
     "rating": 8.2,
+    "runtime": "15 tracks, 58 minutes and 33 seconds",
     "tags": [
-      "Something"
+      "Indie",
+      "Personal",
+      "Catchy",
+      "Electronic",
+      "Emotional",
+      "Alternative",
+      "Charming",
+      "Pop"
     ],
     "mood": [
-      "placeholder"
+      "Hearth",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "The 1975 (1:34)",
+      "Give Yourself A Try (3:16)",
+      "TOOTIMETOOTIMETOOTIME (3:27)",
+      "How To Draw / Petrichor (5:49)",
+      "Love It If We Made It (4:12)",
+      "Be My Mistake (4:16)",
+      "Sincerity Is Scary (3:45)",
+      "I Like America & America Likes Me (3:26)",
+      "The Man Who Married A Robot / Love Theme (3:33)",
+      "Inside Your Mind (3:50)",
+      "It's Not Living (If It's Not With You) (4:08)",
+      "Surrounded By Heads And Bodies (3:56)",
+      "Mine (4:06)",
+      "I Couldn't Be More In Love (3:51)",
+      "I Always Wanna Die (Sometimes) (5:14)"
     ]
   },
   {
@@ -2379,12 +2668,43 @@
     "release_year": 2022,
     "main_genre": "Pop",
     "rating": 8.2,
+    "runtime": "14 tracks, 45 minutes and 5 seconds",
     "tags": [
       "Jazz",
-      "Electronic"
+      "Electronic",
+      "Calm",
+      "Relaxing",
+      "Acoustic",
+      "Live",
+      "Intimate",
+      "Personal",
+      "Close",
+      "Cozy",
+      "Charming",
+      "Guitar",
+      "Lovely",
+      "Emotional"
     ],
     "mood": [
-      "placeholder"
+      "Hearth",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "doomsday (4:28)",
+      "an ego thing (2:50)",
+      "erase me (3:34)",
+      "called you again (3:12)",
+      "all my ghosts (3:17)",
+      "reckless driving (3:09)",
+      "weird (3:29)",
+      "ceilings (3:02)",
+      "what a shame (2:48)",
+      "firearm (3:02)",
+      "hate to be lame (2:36)",
+      "nobody likes a secret (1:48)",
+      "chemtrails (3:57)",
+      "orange show speedway (3:46)"
     ]
   },
   {
@@ -2395,14 +2715,35 @@
     "release_year": 2022,
     "main_genre": "Synthwave",
     "rating": 8.2,
+    "runtime": "13 tracks, 56 minutes and 55 seconds",
     "tags": [
       "House",
       "Progressive House",
       "Electronic",
-      "Retro"
+      "Retro",
+      "Inspiring",
+      "Hopeful",
+      "80s"
     ],
     "mood": [
-      "placeholder"
+      "Dance",
+      "Work",
+      "Walk"
+    ],
+    "tracklist": [
+      "Golden Gate (6:04)",
+      "Brooklyn. Friday. Love. (3:52)",
+      "Heartbeat (3:50)",
+      "A Place of Her Own (5:33)",
+      "Heroes (5:13)",
+      "Heart Worth Breaking (5:07)",
+      "Loved by You (3:44)",
+      "Aerostar (4:55)",
+      "Change Your Heart or Die (3:31)",
+      "Avalanche (4:27)",
+      "Souvenir (3:34)",
+      "Photograph (2:37)",
+      "Energy Never Dies, It Just Transforms (4:20)"
     ]
   },
   {
@@ -2411,15 +2752,36 @@
     "cover": "far-caspian-ways-to-get-out.jpg",
     "type": "Album",
     "release_year": 2021,
-    "main_genre": "Indie/Alternative",
+    "main_genre": "Alternative",
     "rating": 8.2,
+    "runtime": "13 tracks, 47 minutes and 25 seconds",
     "tags": [
       "Electronic",
       "Intimate",
-      "Acoustic"
+      "Acoustic",
+      "Dreamy",
+      "Emotional",
+      "Indie",
+      "Personal"
     ],
     "mood": [
-      "placeholder"
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "I'm Not Where I Need (3:53)",
+      "Pretend (4:03)",
+      "Get Along (3:22)",
+      "Following the Trend (3:08)",
+      "Attempt (4:42)",
+      "Our Past Lives (3:45)",
+      "Brother (2:53)",
+      "Moon Tower (5:05)",
+      "Questions (3:40)",
+      "Built by Design (1:32)",
+      "Plans (3:57)",
+      "Reach You (3:02)",
+      "House (4:15)"
     ]
   },
   {
@@ -2430,6 +2792,7 @@
     "release_year": 1998,
     "main_genre": "Pop-punk",
     "rating": 8.0,
+    "runtime": "14 tracks, 42 minutes and 34 seconds",
     "tags": [
       "Rock",
       "Punk",
@@ -2437,7 +2800,23 @@
       "Punk Rock"
     ],
     "mood": [
-      "placeholder"
+      "Work"
+    ],
+    "tracklist": [
+      "Welcome (0:09)",
+      "Have You Ever (3:56)",
+      "Staring At The Sun (2:13)",
+      "Pretty Fly (For A White Guy) (3:08)",
+      "The Kinds Aren't Alright (3:00)",
+      "Feelings (2:52)",
+      "She's Got Issues (3:48)",
+      "Walla Walla (2:57)",
+      "The End Of The Line (3:02)",
+      "No Brakes (2:04)",
+      "Why Don't You Get A Job (2:52)",
+      "Americana (2:15)",
+      "Pay The Man (8:10)",
+      "Pretty Flu (Reprise) (1:03)"
     ]
   },
   {
@@ -2448,15 +2827,27 @@
     "release_year": 2021,
     "main_genre": "R&B",
     "rating": 8.0,
+    "runtime": "9 tracks, 14 minutes and 21 seconds",
     "tags": [
       "Soul",
       "Hip Hop",
       "Emotional",
       "Moody",
-      "Meloncholy"
+      "Melancholy"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "IN THE AIR (2:16)",
+      "soulmate(s) (0:16)",
+      "EXCITED! (1:37)",
+      "yo confidence (0:31)",
+      "BILL$ (2:23)",
+      "vodka?! (0:26)",
+      "LAZY (feat. Swavay) (2:36)",
+      "FRAUD (2:43)",
+      "COLORWAY (1:30)"
     ]
   },
   {
@@ -2467,11 +2858,40 @@
     "release_year": 2020,
     "main_genre": "House",
     "rating": 8.0,
+    "runtime": "26 tracks, 1 hour and 50 minutes",
     "tags": [
       "Garage"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Watch Your Step (3:49)",
+      "Lavender (4:49)",
+      "My High (4:54)",
+      "Who Knew? (3:49)",
+      "Douha (Mali Mali) (4:54)",
+      "Fractal (Interlude) (2:06)",
+      "Ce n'est pas (5:54)",
+      "ENERGY (4:53)",
+      "Thinking 'Bout You (Interlude) (2:00)",
+      "Birthday (3:39)",
+      "Reverie (2:15)",
+      "Ecstasy (5:03)",
+      "Tondo (5:29)",
+      "Expressing What Matters (4:23)",
+      "Etran (5:08)",
+      "Get Close (3:57)",
+      "Know Your Worth (3:01)",
+      "Talk (3:17)",
+      "Birthday (Disclosure VIP Remix) (4:46)",
+      "Birthday (MJ Cole Remix) (4:20)",
+      "Who Knew? (Wookie Remix) (4:29)",
+      "Watch Your Step (Denis Sulta Remix) (4:10)",
+      "Ce n'est pas (Axel Boman Remix) (8:34)",
+      "Douha (Mali Mali) (Theo Kottis Remix) (3:45)",
+      "Douha (Mali Mali) (Joe Goddard Remix / Edit) (3:28)",
+      "Watch Your Step (Harvey Sutherland Remix) (3:50)"
     ]
   },
   {
@@ -2482,11 +2902,28 @@
     "release_year": 2023,
     "main_genre": "Alternative Hip Hop",
     "rating": 8.0,
+    "runtime": "10 tracks, 31 minutes and 44 seconds",
     "tags": [
-      "Something"
+      "Relaxed",
+      "Hip Hop",
+      "Rap",
+      "Chill"
     ],
     "mood": [
-      "placeholder"
+      "Work",
+      "Walk"
+    ],
+    "tracklist": [
+      "Stargate (3:27)",
+      "Thug Anthem (2:41)",
+      "Mayors A Cop (3:52)",
+      "Bledsoe (3:14)",
+      "Pray For Him (2:45)",
+      "Odd Ways (2:17)",
+      "Scribble Jam (2:54)",
+      "Be Realistic (4:20)",
+      "Memory Loss (2:31)",
+      "One More (3:38)"
     ]
   },
   {
@@ -2496,7 +2933,8 @@
     "type": "Album",
     "release_year": 2012,
     "main_genre": "Post-hardcore",
-    "rating": 8.0,
+    "rating": 8.5,
+    "runtime": "11 tracks, 32 minutes and 51 seconds",
     "tags": [
       "Melodic Hardcore",
       "Emo",
@@ -2509,7 +2947,21 @@
       "Free"
     ],
     "mood": [
-      "placeholder"
+      "Work",
+      "Walk"
+    ],
+    "tracklist": [
+      "Numb, But I Still Feel It (3:03)",
+      "Leaf (2:32)",
+      "Like a Ritual (3:08)",
+      "Secret Society (3:06)",
+      "Head in the Ceiling Fan (3:59)",
+      "Make You Cry (2:53)",
+      "Sympathy (2:51)",
+      "Frown (2:19)",
+      "Calloused (2:02)",
+      "Lefty (4:00)",
+      "In-Between (2:53)"
     ]
   },
   {
@@ -2520,12 +2972,32 @@
     "release_year": 2019,
     "main_genre": "R&B",
     "rating": 8.0,
+    "runtime": "17 tracks, 57 minutes and 19 seconds",
     "tags": [
       "Pop",
       "Electronic"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Intro (3:32)",
+      "Bad Luck (3:51)",
+      "My Bad (2:43)",
+      "Better (3:49)",
+      "Talk (feat. Disclosure) (3:17)",
+      "Right Back (3:35)",
+      "Don't Pretend (2:45)",
+      "Paradise (2:54)",
+      "Hundred (4:37)",
+      "Outta My Head (with John Mayer) (2:57)",
+      "Free Spirit (3:02)",
+      "Twenty One (3:04)",
+      "Bluffin' (3:19)",
+      "Self (3:49)",
+      "Alive (2:57)",
+      "Heaven (3:33)",
+      "Saturday Nights (3:29)"
     ]
   },
   {
@@ -2536,11 +3008,21 @@
     "release_year": 2017,
     "main_genre": "Electronic",
     "rating": 8.0,
+    "runtime": "7 tracks, 14 minutes and 39 seconds",
     "tags": [
       "Experimental"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "INTER.NET_ (0:36)",
+      "HIDDENLIFE (2:18)",
+      "ITHACA (1:58)",
+      "(∞)LIGHTS (1:40)",
+      "THE WAVE (3:26)",
+      "YOURNOTDEAD (2:23)",
+      "X (2:16)"
     ]
   },
   {
@@ -2549,8 +3031,9 @@
     "cover": "brandon-banks-natural-progressions.jpg",
     "type": "Album",
     "release_year": 2022,
-    "main_genre": "Hip hop",
+    "main_genre": "Hip Hop",
     "rating": 8.0,
+    "runtime": "9 tracks, 28 minutes and 56 seconds",
     "tags": [
       "Nu Jazz",
       "Jazz",
@@ -2559,6 +3042,17 @@
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Wonderland (3:27)",
+      "Slow Down (3:15)",
+      "Needs (3:18)",
+      "Better (4:18)",
+      "C&C (2:31)",
+      "King J's Interlude (1:51)",
+      "Tryin' (3:48)",
+      "Get On (3:26)",
+      "The Sun (2:59)"
     ]
   },
   {
@@ -2569,6 +3063,7 @@
     "release_year": 2019,
     "main_genre": "Indie Pop",
     "rating": 8.0,
+    "runtime": "14 tracks, 46 minutes and 37 seconds",
     "tags": [
       "Pop",
       "Experimental Pop",
@@ -2576,6 +3071,22 @@
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "The Gate (1:42)",
+      "Pang (3:33)",
+      "New Normal (2:34)",
+      "Hit Me Where It Hurts (3:04)",
+      "I Give Up (3:06)",
+      "Look At Me Now (3:03)",
+      "Insomnia (3:14)",
+      "Ocean of Tears (3:24)",
+      "Hey Big Eyes (3:54)",
+      "Go As a Dream (3:27)",
+      "Caroline Shut Up (3:32)",
+      "So Hot You're Hurting My Feelings (3:03)",
+      "Door (5:22)",
+      "Parachute (3:32)"
     ]
   },
   {
@@ -2586,11 +3097,28 @@
     "release_year": 2016,
     "main_genre": "Rap",
     "rating": 8.0,
+    "runtime": "14 tracks, 51 minutes and 34 seconds",
     "tags": [
       "Something"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Down (feat. Joi) (3:29)",
+      "Talk to Me (2:31)",
+      "Legend Has It (3:25)",
+      "Call Ticketron (3:18)",
+      "Hey Kids (Bumaye) [feat. Danny Brown] (3:11)",
+      "Stay Gold (3:27)",
+      "Don't Get Captured (3:12)",
+      "Thieves! (Screamed the Ghost) [feat. Tunde Adebimpe] (4:02)",
+      "2100 (feat. BOOTS) (4:01)",
+      "Panther Like a Panther (Miracle Mix) [feat. Trina] (3:41)",
+      "Everybody Stay Calm (2:58)",
+      "Oh Mama (3:36)",
+      "Thursday in the Danger Room (feat. Kamasi Washington) (4:22)",
+      "A Report to the Shareholders / Kill Your Masters (6:14)"
     ]
   },
   {
@@ -2601,11 +3129,19 @@
     "release_year": 1974,
     "main_genre": "Jazz",
     "rating": 9.2,
+    "runtime": "5 tracks, 43 minutes and 28 seconds",
     "tags": [
       "Modal Jazz"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Sama Layuca (8:36)",
+      "Above The Rainbow (3:00)",
+      "La Cubana (10:26)",
+      "Desert Cry (4:56)",
+      "Paradox (16:29)"
     ]
   },
   {
@@ -2616,6 +3152,7 @@
     "release_year": 2002,
     "main_genre": "Jazz",
     "rating": 8.0,
+    "runtime": "8 tracks, 44 minutes and 1 second",
     "tags": [
       "Blues",
       "Funk",
@@ -2626,6 +3163,16 @@
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "New York Times - Remastered 2002 (6:53)",
+      "Satin Doll (4:09)",
+      "San Francisco Lights (5:27)",
+      "Ladies Day (6:20)",
+      "Fun House (4:43)",
+      "My Little Girl (6:45)",
+      "Rain Again (6:56)",
+      "You Are The Sunshine Of My Life - 2002 Remaster (2:43)"
     ]
   },
   {
@@ -2636,11 +3183,29 @@
     "release_year": 2023,
     "main_genre": "Hip Hop",
     "rating": 8.0,
+    "runtime": "15 tracks, 45 minutes and 52 seconds",
     "tags": [
       "Jazz Rap"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Turkish Cotton (2:46)",
+      "89 Earthquake (3:12)",
+      "Solid Plan (2:55)",
+      "Palisades, CA (3:14)",
+      "Summer Reign (feat. Ty Dolla $ign) (2:55)",
+      "Orange Village (3:41)",
+      "Porsches in Spanish (2:51)",
+      "Art Talk (3:17)",
+      "Ocean Sounds (2:36)",
+      "Left No Evidence (3:01)",
+      "What Happened To The World? (3:52)",
+      "Éxito (2:49)",
+      "60 Days (3:19)",
+      "Barragán Lighting (2:32)",
+      "Margie's Candy House (2:45)"
     ]
   },
   {
@@ -2650,7 +3215,8 @@
     "type": "Album",
     "release_year": 2016,
     "main_genre": "Electronic",
-    "rating": 9.1,
+    "rating": 8.9,
+    "runtime": "9 tracks, 29 minutes and 20 seconds",
     "tags": [
       "Futuristic",
       "Complex",
@@ -2660,6 +3226,17 @@
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "I Am Me (2:09)",
+      "I Am You (3:51)",
+      "Restraint (0:46)",
+      "Impulse (3:15)",
+      "Do You Don't You (4:35)",
+      "Moment (3:12)",
+      "Memory (3:38)",
+      "Transient (2:53)",
+      "Endlessly (4:59)"
     ]
   },
   {
@@ -2670,13 +3247,30 @@
     "release_year": 2023,
     "main_genre": "Indie",
     "rating": 8.0,
+    "runtime": "14 tracks, 44 minutes and 40 seconds",
     "tags": [
-      "Indie/Alternative",
+      "Alternative",
       "Electronic",
       "Electronica"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Us Against The World (3:27)",
+      "Holding On (3:16)",
+      "Candle Flame (2:54)",
+      "Dominoes (2:57)",
+      "I've Been In Love (2:49)",
+      "Back On 74 (3:29)",
+      "You Ain't No Celebrity (2:33)",
+      "Coming Back (3:21)",
+      "Don't Play (3:46)",
+      "Every Night (3:05)",
+      "Problemz (3:04)",
+      "Good At Breaking Hearts (3:33)",
+      "Palm Trees (3:19)",
+      "Pretty Little Thing (3:01)"
     ]
   },
   {
@@ -2687,11 +3281,29 @@
     "release_year": 2023,
     "main_genre": "Hip Hop",
     "rating": 8.0,
+    "runtime": "15 tracks, 53 minutes and 17 seconds",
     "tags": [
       "Something"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Landlines (2:58)",
+      "Woke Up and Asked Siri How I'm Gonna Die (2:41)",
+      "The Flexible Unreliability Of Time & Memory (3:21)",
+      "When It Doesn't Start With A Kiss (3:23)",
+      "I Keep A Mirror In My Pocket (3:43)",
+      "Trauma Mic (2:34)",
+      "Niggardly (Blocked Call) (4:01)",
+      "The Gods Must Be Crazy (3:00)",
+      "Y'all Can't Stand Right Here (3:05)",
+      "Total Recall (4:21)",
+      "Empire BLVD (4:31)",
+      "Don't Lose Your Job (4:25)",
+      "Supermooned (2:54)",
+      "Switchboard (4:02)",
+      "The Key Is Under The Mat (4:13)"
     ]
   },
   {
@@ -2702,11 +3314,28 @@
     "release_year": 2023,
     "main_genre": "Afro beat",
     "rating": 5,
+    "runtime": "14 tracks, 36 minutes and 51 seconds",
     "tags": [
       "Something"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Olorun (2:36)",
+      "Awodi (2:16)",
+      "2:30 (2:18)",
+      "Sunshine (3:05)",
+      "Mogbe (2:58)",
+      "Basquiat (2:14)",
+      "Amapiano (2:45)",
+      "What's Up My G (2:50)",
+      "I Believe (2:25)",
+      "Introduction (2:18)",
+      "Remember (3:02)",
+      "Lonely At The Top (2:37)",
+      "Great Guy (3:05)",
+      "Yoga (2:16)"
     ]
   },
   {
@@ -2717,12 +3346,25 @@
     "release_year": 2016,
     "main_genre": "Contemporary Classical",
     "rating": 8.0,
+    "runtime": "10 tracks, 40 minutes and 56 seconds",
     "tags": [
       "Art Pop",
       "Chamber Pop"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Stretch Your Eyes (5:11)",
+      "Familiar (3:55)",
+      "Red Virgin Soil (2:43)",
+      "It's Happening Again (4:20)",
+      "Stone (3:56)",
+      "Trojan Horses (5:33)",
+      "Citizen of Glass (2:49)",
+      "Golden Green (3:59)",
+      "Grasshopper (2:38)",
+      "Mary (5:47)"
     ]
   },
   {
@@ -2733,12 +3375,23 @@
     "release_year": 2023,
     "main_genre": "R&B",
     "rating": 7.8,
+    "runtime": "8 tracks, 19 minutes and 4 seconds",
     "tags": [
       "Hip Hop",
       "Soul"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Heartbreak Hill (0:48)",
+      "Nice Guy (1:24)",
+      "Wasted (3:15)",
+      "C'est La Vie (1:40)",
+      "Numb (4:13)",
+      "Let This Go (2:57)",
+      "Changing (2:22)",
+      "Broken Hearts (2:21)"
     ]
   },
   {
@@ -2749,12 +3402,28 @@
     "release_year": 2022,
     "main_genre": "Jazz",
     "rating": 7.5,
+    "runtime": "13 tracks, 42 minutes and 52 seconds",
     "tags": [
       "Soul",
       "Soulful"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Hello Hello (2:49)",
+      "The Player and the Fool (4:09)",
+      "Patience (3:15)",
+      "Away From You (3:07)",
+      "Cupid's Bow (3:33)",
+      "Interlude (0:35)",
+      "Angel in Disguise (4:09)",
+      "Filha Do Sol (4:30)",
+      "Ghost In The Shell (3:07)",
+      "Bye (3:29)",
+      "Crooked House (3:15)",
+      "Just Sayin' (3:02)",
+      "Aria 4 Arien (3:45)"
     ]
   },
   {
@@ -2765,11 +3434,25 @@
     "release_year": 2016,
     "main_genre": "Hip Hop",
     "rating": 7.0,
+    "runtime": "11 tracks, 49 minutes and 1 second",
     "tags": [
       "Rap"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Me and Your Mama (6:19)",
+      "Have Some Love (3:44)",
+      "Boogieman (3:36)",
+      "Zombies (4:41)",
+      "Riot (2:05)",
+      "Redbone (5:26)",
+      "California (2:45)",
+      "Terrified (4:15)",
+      "Baby Boy (6:22)",
+      "The Night Me and Your Mama Met (3:34)",
+      "Stand Tall (6:10)"
     ]
   },
   {
@@ -2780,11 +3463,20 @@
     "release_year": 2023,
     "main_genre": "R&B",
     "rating": 7.0,
+    "runtime": "6 tracks, 15 minutes and 51 seconds",
     "tags": [
       "Soul"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Get to Know You (1:00)",
+      "Make it Time (2:18)",
+      "Red Moon (3:23)",
+      "Impulsive (2:52)",
+      "Right Kind of Love (2:23)",
+      "Sunchild (3:53)"
     ]
   },
   {
@@ -2795,11 +3487,30 @@
     "release_year": 2023,
     "main_genre": "Soul",
     "rating": 7.0,
+    "runtime": "16 tracks, 43 minutes and 48 seconds",
     "tags": [
       "R&B"
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Try Me (3:33)",
+      "She Feels (3:12)",
+      "Little Things (3:24)",
+      "Flights skit (0:17)",
+      "Feelings (feat. J Hus) (3:57)",
+      "Falling or flying (3:24)",
+      "GO GO GO (2:25)",
+      "Try and fit in (1:56)",
+      "Greatest Gift (feat. Lila Iké) (3:12)",
+      "Broken is the man (2:12)",
+      "Make sense (2:21)",
+      "Too many times (2:38)",
+      "Lately (2:07)",
+      "BT69 JJY (0:25)",
+      "Backwards (3:44)",
+      "What if my heart beats faster? (4:52)"
     ]
   },
   {
@@ -2810,6 +3521,7 @@
     "release_year": 2017,
     "main_genre": "Electronic",
     "rating": 7.0,
+    "runtime": "54 min and 40 sec",
     "tags": [
       "Electro Pop",
       "xxxxxxxxxxx",
@@ -2822,6 +3534,208 @@
     ],
     "mood": [
       "placeholder"
+    ],
+    "tracklist": [
+      "Portrait (1:06)",
+      "Ottomatic (4:41)",
+      "Chemicals (feat. MNDR) (4:20)",
+      "Love Like This (feat. Leon Else) (3:38)",
+      "Last Forever (feat. Sam Sparro) (4:47)",
+      "Heart Attack (feat. De La Soul) (3:50)",
+      "One (2:24)",
+      "Space & Sound (4:26)",
+      "Falling Back (feat. MNDR) (3:50)",
+      "Go With It (feat. Chromeo) (3:52)",
+      "Wherever We Are (feat. Elohim) (4:27)",
+      "Electrify (feat. Scott Mellis) (3:36)",
+      "Heterotopia (feat. Yelle) (3:44)",
+      "At Night (4:30)",
+      "Full Circle (1:21)"
+    ]
+  },
+  {
+    "artist": "Portico Quartet",
+    "title": "Portico Quartet",
+    "cover": "portio-quartet-portio-quartet.jpg",
+    "type": "Album",
+    "release_year": 2011,
+    "main_genre": "Jazz",
+    "rating": 9.0,
+    "runtime": "10 tracks, 48 minutes and 17 seconds",
+    "tags": [
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx"
+    ],
+    "mood": [
+      "Focus",
+      "Hearth",
+      "Relax",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "Window Seat (3:18)",
+      "Ruins (5:34)",
+      "Spinner (4:38)",
+      "Rubidium (8:44)",
+      "Export for Hot Climates (1:08)",
+      "Laker Boo (7:51)",
+      "Steepless (3:57)",
+      "4096 Colours (4:35)",
+      "City of Glass (6:36)",
+      "Trace (1:53)"
+    ]
+  },
+  {
+    "artist": "James Taylor",
+    "title": "James Taylor",
+    "cover": "james-taylor-james-taylor.jpg",
+    "type": "Album",
+    "release_year": 1968,
+    "main_genre": "Folk-rock",
+    "rating": 8.6,
+    "runtime": "16 tracks, 51 minutes and 6 seconds",
+    "tags": [
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx",
+      "xxxxxxxxxxx"
+    ],
+    "mood": [
+      "Hearth",
+      "Relax",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "Don't Talk Now (2:36)",
+      "Something's Wrong (3:09)",
+      "Knockin' Round The Zoo (3:26)",
+      "Sunshine Sunshine (2:49)",
+      "Taking It In (3:05)",
+      "Something In The Way She Moves (3:03)",
+      "Carolina In My Mind (3:38)",
+      "Brighten Your Night With My Day (2:27)",
+      "Night Owl (4:16)",
+      "Rainy Day Man (3:00)",
+      "Circle Round The Sun (3:25)",
+      "The Blues Is Just A Bad Dream (3:53)",
+      "Sunny Skies (2:13)",
+      "Let Me Ride (3:58)",
+      "Sunshine Sunshine (2:52)",
+      "Carolina In My Mind (3:08)"
+    ]
+  },
+  {
+    "artist": "Fazer",
+    "title": "Yamaha",
+    "cover": "fazer-yamaha.jpg",
+    "type": "Album",
+    "release_year": 2024,
+    "main_genre": "Jazz",
+    "rating": 9.0,
+    "runtime": "8 tracks, 36 minutes and 55 seconds",
+    "tags": [
+      "Calm",
+      "Relaxing",
+      "Atmospheric",
+      "Chill",
+      "City Night",
+      "Contemporary",
+      "Cozy",
+      "Nice",
+      "Live",
+      "Dreamy",
+      "Easy Listen",
+      "Emotional",
+      "Fusion",
+      "Improvisational",
+      "Groovy",
+      "Percussive",
+      "Instrumental",
+      "Lovely",
+      "Masterful",
+      "Peaceful",
+      "Soft Jazz",
+      "Soulful"
+    ],
+    "mood": [
+      "Hearth",
+      "Focus",
+      "Relax",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "Foam (5:44)",
+      "Apex (5:30)",
+      "Honda (3:34)",
+      "Rectifier (4:59)",
+      "Spirit Runs (3:27)",
+      "1999 (4:43)",
+      "Chrome (4:06)",
+      "22bhp down ()"
+    ]
+  },
+  {
+    "artist": "Hyakkei",
+    "title": "Standing Still in a Moving Scene",
+    "cover": "hyakkei-standing-still-in-a-moving-scene.jpg",
+    "type": "Album",
+    "release_year": 2006,
+    "main_genre": "Post Rock",
+    "rating": 9.2,
+    "runtime": "12 tracks, 45 minutes and 42 seconds",
+    "tags": [
+      "Calm",
+      "Relaxing",
+      "Atmospheric",
+      "City Night",
+      "Contemporary",
+      "Nice",
+      "Live",
+      "Dreamy",
+      "Emotional",
+      "Fusion",
+      "Improvisational",
+      "Instrumental",
+      "Masterful",
+      "Peaceful",
+      "Jazz",
+      "Guitar",
+      "Evening walks",
+      "Introspective"
+    ],
+    "mood": [
+      "Hearth",
+      "Focus",
+      "Relax",
+      "Walk",
+      "Work"
+    ],
+    "tracklist": [
+      "Kagefumi (4:54)",
+      "Birds (3:43)",
+      "Effect (3:39)",
+      "Hunting (4:52)",
+      "Prairie (5:57)",
+      "Cause (2:06)",
+      "Maple (5:13)",
+      "7×7 (3:22)",
+      "Coffee And Pudding (2:27)",
+      "Steam (2:48)",
+      "-2°C (2:51)",
+      "Elements (3:45)"
     ]
   }
 ]

@@ -1,0 +1,220 @@
+# Jewelcase
+
+Context for Claude. This file lives in the root of the repo, so Claude Code reads it automatically, and it syncs into the Claude project from GitHub. **Keep it up to date:** when something here changes (new field, new feature, a known issue fixed), update this file in the same commit.
+
+---
+
+## 1. What this is
+
+Jewelcase is my personal website for browsing the albums I've saved on Spotify. Spotify's saved-albums view is a flat list with no meaningful filtering or ranking. Jewelcase shows my collection as a wall of album covers with my own ratings, moods, genres and tags, and lets me filter it the way I actually think about music.
+
+It's mainly for me. I'm a lifelong hobby musician and care a lot about music, so the details matter.
+
+## 2. Who you're working with, and how
+
+- I'm building this because I want to use it **and** because I enjoy learning to code. I'm technical and pick things up fast, but I'm not a professional developer. The site was built mostly with help from ChatGPT (largely the free version), so expect leftovers, inconsistencies and code nobody fully planned.
+- **Design is my call.** I'm very particular about the look and feel. Propose design ideas and explain the trade-offs, but don't redesign things I didn't ask about, and don't "clean up" visual details (odd values, deliberate quirks) without asking. If you think something looks off, say so and let me decide.
+- **Help me understand, so I can tweak things myself.** When you change something, briefly explain how it works and which values I can play with (e.g. "the hover tilt is the `-1.5 + Math.random() * 2.2` range in `renderAlbums`"). Prefer putting design values in CSS custom properties (`--something`) in `:root` so I have one place to nudge them.
+- **Small, reviewable steps.** One change at a time, and say which file and where. Don't rewrite whole files when a targeted edit will do.
+- **Never break the data.** `data/albums.json` is the valuable part. Any change to the data format must come with a migration that converts every existing entry, and you should tell me before running it.
+- **Keep it simple.** Plain HTML/CSS/JS with no build step is a deliberate choice for now. Don't add frameworks, libraries, bundlers or npm packages without asking and explaining why.
+- **Git:** Work on a branch for anything bigger than a small fix (I name them like `card-redesign`, `filter-redesign`). Write clear commit messages. Never force-push, rewrite history or delete branches without asking.
+
+---
+
+## 3. Tech setup
+
+| | |
+|---|---|
+| Stack | Plain HTML + CSS + vanilla JavaScript. No framework, no build step, no dependencies. |
+| Files | `index.html`, `style.css`, `script.js`, `data/albums.json`, `images/` |
+| Fonts | Google Fonts, loaded in `index.html` |
+| Icons | Inline SVGs copied from [Lucide](https://lucide.dev/icons/) |
+| Repo | GitHub: `standalkristian/Jewelcase`, main branch `main` |
+| Local path | `E:\Mini\Websites\Jewelcase` (Windows) |
+| Editor | VS Code |
+| Hosting | Not published yet *(update this if that changes)* |
+
+**Running it locally:** `script.js` loads the data with `fetch("data/albums.json")`, so opening `index.html` directly from disk (`file://`) doesn't work. It has to be served, e.g. with VS Code Live Server, `npx serve`, or `python -m http.server` in the project folder.
+
+### File structure
+
+```
+Jewelcase/
+├── CLAUDE.md          – this file
+├── ADDING_ALBUMS.md   – how to research and add new albums
+├── index.html         – page skeleton: header, album grid, filter sidebar, album modal
+├── style.css          – all styling and animations
+├── script.js          – loads data, renders grid, filters, modal
+├── info.txt           – my notes: design resource links (Lucide, Hero Patterns, backgrounds)
+├── data/
+│   └── albums.json    – the album collection (a single JSON array)
+└── images/            – album covers, one .jpg per album
+```
+
+---
+
+## 4. How the site works
+
+### Layout (`index.html`, `style.css`)
+- The page itself never scrolls (`html, body { overflow: hidden }`). Two areas scroll independently: the **album grid** (left, `.album-grid-scroll`) and the **filter sidebar** (right, fixed 320px, `.filters`).
+- **Background:** a repeating radial-gradient pattern on `html` in warm brown/burgundy (`--c1: #7a613f`, `--c2: #3d0318`, `--c3: #27120c`, tile size `--s: 100px`).
+- **Header:** the "Jewelcase" logo in *Dr Sugiyama*.
+
+### Album grid (`renderAlbums` in `script.js`)
+- 5 fixed columns of square covers, with rounded corners (`border-radius: 6.5%`), a drop shadow once the image has loaded, and a fade-in.
+- **Hover:** scales to 1.025 and tilts by a random small angle (set per hover via the `--hover-rot` CSS variable).
+- **Rating badge:** a small circle in the top-left corner, coloured by `getRatingColor()`:
+  - `10` → purple `#7f48df`
+  - `≥ 9.5` → gold `#D4AF37`
+  - `≥ 8.8` → orange `#FF7043`
+  - `≥ 8.0` → blue `#29B6F6`
+  - lower → grey `#888`
+- **Order:** the album list is shuffled randomly on every page load (`shuffle()`). There's no sorting or search yet.
+
+### Filters (`matchesFilters`, `renderChips`, `renderMoodIcons`)
+- Three groups: **Mood** (icon buttons), **Genre** (text chips, from `main_genre`) and **Tags** (text chips).
+- Logic: **OR within a group, AND across groups.** "Relax + Walk" shows albums with either mood; adding a genre narrows that down.
+- Genre and tag lists are built automatically from whatever values exist in the data, sorted alphabetically. Moods follow a fixed preferred order (see below).
+- The "Clear" button resets everything. Every click re-renders all chips and cards.
+
+### Moods (`moodStyle`, `moodSvg`)
+A fixed set of 11 moods, each with a colour and a Lucide icon. Preferred display order:
+
+| Mood | Colour | Icon (Lucide) |
+|---|---|---|
+| Allstar | `#8B5CF6` | gem |
+| Work | `#3B82F6` | laptop |
+| Focus | `#9cbed4` | brain |
+| Relax | `#10b994` | leaf |
+| Walk | `#1a644e` | footprints |
+| Workout | `#F97316` | dumbbell |
+| Dance | `#EC4899` | drum |
+| Spicy | `#c4283d` | flame |
+| Romantic | `#750014` | rose |
+| Hearth | `#c5829c` | house-heart |
+| Sleep | `#2a2e5a` | moon-star |
+
+What each mood means to me: *[add a short line per mood, especially Allstar and Hearth, so Claude can suggest moods the way I'd pick them]*
+
+In the filter sidebar, mood buttons are dark (`--c3`) when off and take the mood's colour when on. The value `"placeholder"` means "not decided yet" and is hidden everywhere in the UI.
+
+### Album modal (`openAlbumModal`)
+- Opens when you click a cover. The cover **flies** from the grid to its position in the modal (the `.cover-fly` element, 260ms), and is then swapped for the real modal image.
+- **Panel:** near-black with a subtle repeating SVG pattern, an SVG noise overlay (`#noiseFilter` in `index.html`, blended with `mix-blend-mode: overlay`), and large rounded corners (3rem).
+- **Left:** a big cover (720px column).
+- **Right:**
+  - **Header:** a gem-shaped rating badge (pentagon SVG, coloured with `getRatingColor`), the artist (subtitle) and the title (*Knewave*). A zig-zag "wave" divider draws itself in underneath.
+  - **Row 1:** mood icons (coloured squares that float in one after another) | vertical wave divider | Info: genre • year • type, then the runtime.
+  - **Row 2:** tracklist (scrollable) | vertical wave divider | tags as pills.
+- **Closing:** clicking anywhere (including inside the panel) or pressing Escape.
+- Animations have a `prefers-reduced-motion` fallback.
+
+### Typography
+| Variable | Font | Used for |
+|---|---|---|
+| `--font-header` | Dr Sugiyama | Site logo |
+| `--font-title` | Knewave | Album title in the modal |
+| `--font-info` | Quicksand | Everything else (filters, info, badges) |
+| `--font-gem` | Quicksand | Rating number in the modal |
+
+---
+
+## 5. Album data (`data/albums.json`)
+
+A single JSON array of album objects. Currently **95 albums**. Every album has all 11 fields:
+
+| Field | Type | Example | Notes |
+|---|---|---|---|
+| `artist` | string | `"Sérgio Mendes"` | As credited on Spotify (some are all caps, e.g. `"DESTIN CONRAD"`) |
+| `title` | string | `"The Swinger From Rio"` | As on Spotify, including edition notes like `"(Deluxe)"` |
+| `cover` | string | `"sergio-mendes-the-swinger-from-rio.jpg"` | Filename in `images/` (see naming below) |
+| `type` | string | `"Album"` | `Album`, `EP` or `Live` |
+| `release_year` | number | `1966` | Original release year |
+| `main_genre` | string | `"Jazz"` | **One** genre. It drives the Genre filter |
+| `rating` | number | `9.6` | **My** rating, 0–10, one decimal. Most fall between 8.0 and 10 |
+| `runtime` | string | `"11 tracks, 38 minutes and 32 seconds"` | Free text, display only |
+| `tags` | string[] | `["Classic", "Tropical", "Smooth"]` | Free-form descriptors (sub-genres, vibe, places…) |
+| `mood` | string[] | `["Relax", "Walk", "Romantic"]` | Only values from the mood table above, or `["placeholder"]` |
+| `tracklist` | string[] | `["Maria Moita (3:28)", …]` | `"Track Title (m:ss)"` |
+
+**Complete example entry (this is the format to match):**
+
+```json
+{
+  "artist": "Sérgio Mendes",
+  "title": "The Swinger From Rio",
+  "cover": "sergio-mendes-the-swinger-from-rio.jpg",
+  "type": "Album",
+  "release_year": 1966,
+  "main_genre": "Jazz",
+  "rating": 9.6,
+  "runtime": "11 tracks, 38 minutes and 32 seconds",
+  "tags": ["Classic", "Tropical", "Romantic", "Smooth", "Relaxing"],
+  "mood": ["Relax", "Walk", "Romantic"],
+  "tracklist": [
+    "Maria Moita (3:28)",
+    "Sambinha Bossa Nova (3:09)",
+    "Batida Diferente (3:44)",
+    "Só Danço Samba (3:08)",
+    "Pau Brazil (3:12)",
+    "The Girl From Ipanema (2:51)",
+    "Useless Panorama (3:24)",
+    "The Dreamer (4:11)",
+    "Primavera (2:41)",
+    "Consolacao (3:17)",
+    "Favela (5:22)"
+  ]
+}
+```
+
+**Cover filenames:** lowercase `artist-title.jpg`, with spaces replaced by hyphens and other punctuation kept as-is, e.g. `quickly,-quickly-the-long-and-short-of-it.jpg`, `larry-june-&-the-alchemist-the-great-escape.jpg`.
+
+**Placeholders for unfinished entries:**
+- `"mood": ["placeholder"]` means moods aren't decided yet (hidden in the UI).
+- `"xxxxxxxxxxx"` and `"Something"` in `tags` are placeholders too (but they currently show up in the Tags filter).
+
+How to add new albums: see **ADDING_ALBUMS.md**.
+
+---
+
+## 6. Known issues and cleanup candidates
+
+Found in a review in December 2026. Nothing here has been fixed yet. Discuss before fixing, and remove items from this list once they're done.
+
+**Data**
+- 23 albums are unfinished: 21 have `"mood": ["placeholder"]` and 3 have `"xxxxxxxxxxx"` tags.
+- `main_genre` has 37 values for 95 albums, with many one-offs and near-duplicates: `Drum & Base` (typo) vs `Drum & Bass`, `Progressive house` vs `Progressive House`, `Hip Hop` / `Rap` / `Alternative Hip Hop`, `Indie` / `Indie Rock` / `Indie Pop` / `Indietronica`. That makes the Genre filter long and fragmented.
+- Tags: around 230 unique values, many used once, plus near-duplicates (`Synth Pop` / `Synth-Pop`, `Psychedelic` / `Psychedelia`, `Walks` / `Evening walks`, `Relaxing` / `Relaxed`), placeholders and two empty strings `""`.
+- `type` uses both `Live` and `Live Album`.
+- `runtime` is free text with typos and inconsistent formats ("mintues", "1 hours", "54 min and 40 sec"), so it can't be sorted or calculated with.
+- Cover file `portio-quartet-portio-quartet.jpg` has a typo (the artist is Portico Quartet). It works, but it's inconsistent.
+
+**Images**
+- Some covers are very large (`conan-gray-found-heaven.jpg` 2.7 MB, `quickly,-quickly-…jpg` 2.2 MB, `mike-faith-is-a-rock.jpg` 1.3 MB). Around 600–800px and under ~200 KB is plenty.
+- Two unused files: `clark-kiri-variations.png` and `talk-talk-laughing-stock.png`.
+
+**Code**
+- No sorting (by rating, year, artist) and no search. This is a gap, since ranking was part of the original idea.
+- Not responsive: fixed 5-column grid, fixed 320px sidebar, 720px modal cover column, and the page can't scroll on small screens.
+- Seven Google Fonts are loaded but only three are used (Barriecito, Dokdo, Geo and Freckle Face are unused).
+- Dead CSS: `.modal-close`, `.modal-body`, `.modal-divider`, `.divider-wave-h`, `.meta-label`, `.runtime-text`, the `rating-float-in` keyframes, and an `xoutline-color` typo in `.mood-chip[aria-pressed="true"]`.
+- Mood colours and rating colours live in JavaScript rather than CSS variables, so they're harder to tweak.
+- Accessibility: album cards are `<div>`s (not focusable or keyboard-operable), the modal doesn't move focus, and clicking inside the modal panel closes it (`data-close` on the backdrop is never used).
+- The staggered mood float-in delays only cover 9 icons, but there are 11 moods.
+
+**Git**
+- The last commit (21 Feb 2026) is older than recent changes to the code, data and covers. Check `git status` and commit before starting new work.
+- `cardd-redesign` is a leftover branch with a typo in the name.
+
+---
+
+## 7. Ideas and wishlist
+
+*(Mine to fill in and keep updated.)*
+- Sorting and ranking views (top rated, by year/decade, recently added)
+- Search
+- Faster album entry (see ADDING_ALBUMS.md); maybe pull data from Spotify later
+- Responsive layout for phone and tablet
+- Clean up genres and tags into a consistent vocabulary
+- Publish it online

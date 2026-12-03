@@ -356,13 +356,13 @@ function renderMoodIcons(container, moods, selectedSet, onToggle) {
     btn.style.setProperty("--mood-color", color);
 
     btn.addEventListener("mouseenter", () => {
-  const angle = (-1.2 + Math.random() * 2.4).toFixed(2);
-  btn.style.setProperty("--hover-rot", `${angle}deg`);
-});
+      const angle = (-1.2 + Math.random() * 2.4).toFixed(2);
+      btn.style.setProperty("--hover-rot", `${angle}deg`);
+    });
 
-btn.addEventListener("mouseleave", () => {
-  btn.style.removeProperty("--hover-rot");
-});
+    btn.addEventListener("mouseleave", () => {
+      btn.style.removeProperty("--hover-rot");
+    });
 
     const isOn = selectedSet.has(moodName);
     btn.setAttribute("aria-pressed", isOn ? "true" : "false");
@@ -393,7 +393,6 @@ function renderChips(container, values, selectedSet, onToggle) {
     container.appendChild(chip);
   });
 }
-
 
 async function init() {
   const grid = document.getElementById("album-grid");
