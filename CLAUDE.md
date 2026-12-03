@@ -224,3 +224,4 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - Responsive layout for phone and tablet
 - Clean up genres and tags into a consistent vocabulary
 - Publish it online
+- Adjustable grid size: choose how many covers per row (roughly 2 to 10), with icon controls on the toolbar line next to search and sort. **Only if it can be fast, responsive and smooth.** (Claude's note: the column count can be a single CSS variable on `.album-grid`, so switching needs no re-render; a smooth resize animation is the part to prototype first.)
