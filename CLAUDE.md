@@ -132,10 +132,10 @@ A single JSON array of album objects. Currently **95 albums**. Every album has a
 | `cover` | string | `"sergio-mendes-the-swinger-from-rio.jpg"` | Filename in `images/` (see naming below) |
 | `type` | string | `"Album"` | `Album`, `EP` or `Live` |
 | `release_year` | number | `1966` | Original release year |
-| `main_genre` | string | `"Jazz"` | **One** genre. It drives the Genre filter |
+| `main_genre` | string | `"Jazz"` | **One** genre. It drives the Genre filter. Kept deliberately specific (see below) |
 | `rating` | number | `9.6` | **My** rating, 0–10, one decimal. Most fall between 8.0 and 10 |
 | `runtime` | string | `"11 tracks, 38 minutes and 32 seconds"` | Free text, display only |
-| `tags` | string[] | `["Classic", "Tropical", "Smooth"]` | Free-form descriptors (sub-genres, vibe, places…) |
+| `tags` | string[] | `["Classic", "Tropical", "Smooth"]` | Free-form descriptors (sub-genres, vibe, places…). May repeat the album's genre |
 | `mood` | string[] | `["Relax", "Walk", "Romantic"]` | Only values from the mood table above, or `["placeholder"]` |
 | `tracklist` | string[] | `["Maria Moita (3:28)", …]` | `"Track Title (m:ss)"` |
 
@@ -173,7 +173,15 @@ A single JSON array of album objects. Currently **95 albums**. Every album has a
 
 **Placeholders for unfinished entries:**
 - `"mood": ["placeholder"]` means moods aren't decided yet (hidden in the UI).
-- `"xxxxxxxxxxx"` and `"Something"` in `tags` are placeholders too (but they currently show up in the Tags filter).
+- `"xxxxxxxxxxx"` and `"Something"` in `tags` mean tags aren't decided yet. They're hidden in the Tags filter and the modal (`PLACEHOLDER_TAGS` / `isRealTag()` in `script.js`).
+
+**How I think about genres and tags.** I'm particular about this:
+- **Genres:** I want a wide range, and each album's genre as specific as reasonable (e.g. `Dubstep`, `Trance`, `Folk Jazz`, `Indietronica` rather than a broad `Electronic` or `Indie`). A long Genre filter is fine. Don't propose merging genres into broader families. Fixing typos and inconsistent spelling/case is welcome.
+- **Tags:** also a wide range. Near-synonyms are often deliberate (`Relaxed` vs `Relaxing`, `Easy` vs `Easy Listen`, `Walks` vs `Evening walks`), and vibe words are different from genre words (`Funky` ≠ `Funk`, `Jazzy` ≠ `Jazz`). Tags may repeat the album's own genre.
+- **The `Live` tag** means "sounds live, played by a band". It's not the same as `type: "Live"` (a live recording).
+- **Moods vs tags:** Allstar is a mood, so don't use an `All-star` tag.
+
+The vocabulary was cleaned up in December 2026 (typos, empty tags, a few one-off genres merged). See the `data-cleanup` commit for exactly what changed.
 
 How to add new albums: see **ADDING_ALBUMS.md**.
 
@@ -184,10 +192,7 @@ How to add new albums: see **ADDING_ALBUMS.md**.
 Found in a review in December 2026. Discuss before fixing, and remove items from this list once they're done.
 
 **Data**
-- 23 albums are unfinished: 21 have `"mood": ["placeholder"]` and 3 have `"xxxxxxxxxxx"` tags.
-- `main_genre` has 37 values for 95 albums, with many one-offs and near-duplicates: `Drum & Base` (typo) vs `Drum & Bass`, `Progressive house` vs `Progressive House`, `Hip Hop` / `Rap` / `Alternative Hip Hop`, `Indie` / `Indie Rock` / `Indie Pop` / `Indietronica`. That makes the Genre filter long and fragmented.
-- Tags: around 230 unique values, many used once, plus near-duplicates (`Synth Pop` / `Synth-Pop`, `Psychedelic` / `Psychedelia`, `Walks` / `Evening walks`, `Relaxing` / `Relaxed`), placeholders and two empty strings `""`.
-- `type` uses both `Live` and `Live Album`.
+- 23 albums are unfinished: 21 have `"mood": ["placeholder"]`, 3 have `"xxxxxxxxxxx"` tags and 3 have `"Something"` tags.
 - `runtime` is free text with typos and inconsistent formats ("mintues", "1 hours", "54 min and 40 sec"), so it can't be sorted or calculated with.
 
 **Code**

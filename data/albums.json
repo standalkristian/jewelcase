@@ -157,7 +157,7 @@
     "artist": "Parcels",
     "title": "Live Vol 1",
     "cover": "parcels-live-vol-1.jpg",
-    "type": "Live Album",
+    "type": "Live",
     "release_year": 2020,
     "main_genre": "Indietronica",
     "rating": 10,
@@ -447,8 +447,8 @@
   },
   {
     "artist": "Blossom Dearie",
-    "title": "Blossom Dearie (Expended Edition)",
-    "cover": "blossom-dearie-blossom-dearie-(expended-edition).jpg",
+    "title": "Blossom Dearie (Expanded Edition)",
+    "cover": "blossom-dearie-blossom-dearie-(expanded-edition).jpg",
     "type": "Album",
     "release_year": 1957,
     "main_genre": "Jazz",
@@ -583,7 +583,7 @@
     ]
   },
   {
-    "artist": "MIles Davis",
+    "artist": "Miles Davis",
     "title": "In A Silent Way",
     "cover": "miles-davis-in-a-silent-way.jpg",
     "type": "Album",
@@ -642,7 +642,6 @@
       "Alternative Pop",
       "Dream Pop",
       "Electro Pop",
-      "All-star",
       "Emotional",
       "Upbeat"
     ],
@@ -855,13 +854,13 @@
     "tags": [
       "Cool Jazz",
       "Soft Jazz",
-      "ClassicPiano",
+      "Classic",
+      "Piano",
       "Relaxing",
       "Complex",
       "Cool",
       "Romantic",
-      "Masterful",
-      "Classic"
+      "Masterful"
     ],
     "mood": [
       "Focus",
@@ -1125,8 +1124,8 @@
     "runtime": "14 tracks, 50 minutes and 30 seconds",
     "tags": [
       "Progressive Pop",
-      "BassaNova",
-      "Synth-Pop",
+      "Bossa Nova",
+      "Synth Pop",
       "Indie Rock",
       "Experimental Pop",
       "Experimental",
@@ -1219,13 +1218,12 @@
     "tags": [
       "Electronic",
       "Experimental",
-      "Story-telling",
+      "Storytelling",
       "Alternative",
       "Charming",
       "Fusion",
       "Funky",
-      "Samples",
-      ""
+      "Samples"
     ],
     "mood": [
       "Work"
@@ -1254,7 +1252,7 @@
     "cover": "mat-zo-damage-control.jpg",
     "type": "Album",
     "release_year": 2013,
-    "main_genre": "Progressive house",
+    "main_genre": "Progressive House",
     "rating": 9,
     "runtime": "15 tracks, 58 minutes and 25 seconds",
     "tags": [
@@ -2027,7 +2025,7 @@
     "rating": 8.8,
     "runtime": "4 tracks, 13 minutes and 3 seconds",
     "tags": [
-      "Prog Metal",
+      "Progressive Metal",
       "Groove Rock"
     ],
     "mood": [
@@ -2179,8 +2177,7 @@
       "Exciting",
       "Catchy",
       "Melodic",
-      "Pop",
-      ""
+      "Pop"
     ],
     "mood": [
       "Dance",
@@ -2579,7 +2576,7 @@
     "cover": "pendulum-hold-your-colour.jpg",
     "type": "Album",
     "release_year": 2007,
-    "main_genre": "Drum & Base",
+    "main_genre": "Drum & Bass",
     "rating": 9,
     "runtime": "14 tracks, 1 hour and 13 minutes",
     "tags": [
@@ -3095,11 +3092,12 @@
     "cover": "run-the-jewels-run-the-jewels-3.jpg",
     "type": "Album",
     "release_year": 2016,
-    "main_genre": "Rap",
+    "main_genre": "Hip Hop",
     "rating": 8.0,
     "runtime": "14 tracks, 51 minutes and 34 seconds",
     "tags": [
-      "Something"
+      "Something",
+      "Rap"
     ],
     "mood": [
       "placeholder"
@@ -3312,7 +3310,7 @@
     "cover": "asake-work-of-art.jpg",
     "type": "Album",
     "release_year": 2023,
-    "main_genre": "Afro beat",
+    "main_genre": "Afrobeats",
     "rating": 5,
     "runtime": "14 tracks, 36 minutes and 51 seconds",
     "tags": [
@@ -3344,12 +3342,13 @@
     "cover": "agnes-obel-citizen-of-glass.jpg",
     "type": "Album",
     "release_year": 2016,
-    "main_genre": "Contemporary Classical",
+    "main_genre": "Modern Classical",
     "rating": 8.0,
     "runtime": "10 tracks, 40 minutes and 56 seconds",
     "tags": [
       "Art Pop",
-      "Chamber Pop"
+      "Chamber Pop",
+      "Contemporary Classical"
     ],
     "mood": [
       "placeholder"
@@ -3524,12 +3523,6 @@
     "runtime": "54 min and 40 sec",
     "tags": [
       "Electro Pop",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
       "xxxxxxxxxxx"
     ],
     "mood": [
@@ -3563,13 +3556,6 @@
     "rating": 9.0,
     "runtime": "10 tracks, 48 minutes and 17 seconds",
     "tags": [
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
       "xxxxxxxxxxx"
     ],
     "mood": [
@@ -3602,13 +3588,6 @@
     "rating": 8.6,
     "runtime": "16 tracks, 51 minutes and 6 seconds",
     "tags": [
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
-      "xxxxxxxxxxx",
       "xxxxxxxxxxx"
     ],
     "mood": [

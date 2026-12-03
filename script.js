@@ -155,6 +155,14 @@ function norm(s) {
   return String(s ?? "").trim();
 }
 
+// Tags that mean "not tagged yet". They stay in albums.json but are hidden
+// in the Tags filter and the modal (like the "placeholder" mood).
+const PLACEHOLDER_TAGS = ["xxxxxxxxxxx", "something"];
+
+function isRealTag(tag) {
+  return !PLACEHOLDER_TAGS.includes(norm(tag).toLowerCase());
+}
+
 function uniqSorted(values) {
   return Array.from(new Set(values.map(norm).filter(Boolean))).sort((a, b) =>
     a.localeCompare(b),
@@ -180,6 +188,7 @@ function setPills(id, values) {
   list
     .map(norm)
     .filter(Boolean)
+    .filter(isRealTag)
     .forEach((v) => {
       const pill = document.createElement("span");
       pill.className = "pill";
@@ -448,7 +457,7 @@ async function init() {
 
   const allTags = uniqSorted(
     allAlbums.flatMap((a) => (Array.isArray(a.tags) ? a.tags : [])),
-  );
+  ).filter(isRealTag);
 
   const state = {
     genres: new Set(),
