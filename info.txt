@@ -1,6 +1,13 @@
 Icon site: https://lucide.dev/icons/
 CSS Patterns: https://heropatterns.com/
 
+Fonts to try again (removed from index.html because they were unused):
+- Barriecito
+- Dokdo
+- Freckle Face (was the old rating-gem font, see --font-gem-depr in style.css)
+- Geo (has an italic: family=Geo:ital@0;1)
+To use one: add "&family=Name+With+Plusses" to the Google Fonts link in index.html.
+
 
 
 Check out?

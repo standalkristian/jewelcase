@@ -14,6 +14,7 @@ It's mainly for me. I'm a lifelong hobby musician and care a lot about music, so
 
 - I'm building this because I want to use it **and** because I enjoy learning to code. I'm technical and pick things up fast, but I'm not a professional developer. The site was built mostly with help from ChatGPT (largely the free version), so expect leftovers, inconsistencies and code nobody fully planned.
 - **Design is my call.** I'm very particular about the look and feel. Propose design ideas and explain the trade-offs, but don't redesign things I didn't ask about, and don't "clean up" visual details (odd values, deliberate quirks) without asking. If you think something looks off, say so and let me decide.
+- **The `x` prefix is deliberate.** I disable a CSS property by putting an `x` in front of it (e.g. `xoutline-color`) so I can flip it back later. It's not a typo, so don't "fix" it by removing the `x`. Ask whether to keep it or delete it.
 - **Help me understand, so I can tweak things myself.** When you change something, briefly explain how it works and which values I can play with (e.g. "the hover tilt is the `-1.5 + Math.random() * 2.2` range in `renderAlbums`"). Prefer putting design values in CSS custom properties (`--something`) in `:root` so I have one place to nudge them.
 - **Small, reviewable steps.** One change at a time, and say which file and where. Don't rewrite whole files when a targeted edit will do.
 - **Never break the data.** `data/albums.json` is the valuable part. Any change to the data format must come with a migration that converts every existing entry, and you should tell me before running it.
@@ -28,7 +29,7 @@ It's mainly for me. I'm a lifelong hobby musician and care a lot about music, so
 |---|---|
 | Stack | Plain HTML + CSS + vanilla JavaScript. No framework, no build step, no dependencies. |
 | Files | `index.html`, `style.css`, `script.js`, `data/albums.json`, `images/` |
-| Fonts | Google Fonts, loaded in `index.html` |
+| Fonts | Google Fonts, loaded in `index.html` (only the three in use; fonts I might try again are listed in `info.txt`) |
 | Icons | Inline SVGs copied from [Lucide](https://lucide.dev/icons/) |
 | Repo | GitHub: `standalkristian/Jewelcase`, main branch `main` |
 | Local path | `E:\Mini\Websites\Jewelcase` (Windows) |
@@ -180,7 +181,7 @@ How to add new albums: see **ADDING_ALBUMS.md**.
 
 ## 6. Known issues and cleanup candidates
 
-Found in a review in December 2026. Nothing here has been fixed yet. Discuss before fixing, and remove items from this list once they're done.
+Found in a review in December 2026. Discuss before fixing, and remove items from this list once they're done.
 
 **Data**
 - 23 albums are unfinished: 21 have `"mood": ["placeholder"]` and 3 have `"xxxxxxxxxxx"` tags.
@@ -192,16 +193,12 @@ Found in a review in December 2026. Nothing here has been fixed yet. Discuss bef
 
 **Images**
 - Some covers are very large (`conan-gray-found-heaven.jpg` 2.7 MB, `quickly,-quickly-…jpg` 2.2 MB, `mike-faith-is-a-rock.jpg` 1.3 MB). Around 600–800px and under ~200 KB is plenty.
-- Two unused files: `clark-kiri-variations.png` and `talk-talk-laughing-stock.png`.
 
 **Code**
 - No sorting (by rating, year, artist) and no search. This is a gap, since ranking was part of the original idea.
 - Not responsive: fixed 5-column grid, fixed 320px sidebar, 720px modal cover column, and the page can't scroll on small screens.
-- Seven Google Fonts are loaded but only three are used (Barriecito, Dokdo, Geo and Freckle Face are unused).
-- Dead CSS: `.modal-close`, `.modal-body`, `.modal-divider`, `.divider-wave-h`, `.meta-label`, `.runtime-text`, the `rating-float-in` keyframes, and an `xoutline-color` typo in `.mood-chip[aria-pressed="true"]`.
 - Mood colours and rating colours live in JavaScript rather than CSS variables, so they're harder to tweak.
 - Accessibility: album cards are `<div>`s (not focusable or keyboard-operable), the modal doesn't move focus, and clicking inside the modal panel closes it (`data-close` on the backdrop is never used).
-- The staggered mood float-in delays only cover 9 icons, but there are 11 moods.
 
 **Git**
 - `cardd-redesign` is a leftover branch with a typo in the name.
