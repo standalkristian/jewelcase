@@ -34,7 +34,7 @@ It's mainly for me. I'm a lifelong hobby musician and care a lot about music, so
 | Repo | GitHub: `standalkristian/Jewelcase`, main branch `main` |
 | Local path | `E:\Mini\Websites\Jewelcase` (Windows) |
 | Editor | VS Code |
-| Hosting | Not published yet *(update this if that changes)* |
+| Hosting | GitHub Pages: https://standalkristian.github.io/jewelcase/ (built from GitHub; a push shows up after a minute or so, and Ctrl+F5 skips the browser's cached copy) |
 
 **Running it locally:** `script.js` loads the data with `fetch("data/albums.json")`, so opening `index.html` directly from disk (`file://`) doesn't work. It has to be served, e.g. with VS Code Live Server, `npx serve`, or `python -m http.server` in the project folder.
 
@@ -265,6 +265,5 @@ Found in a review in December 2026. Discuss before fixing, and remove items from
 - Faster album entry (see ADDING_ALBUMS.md); maybe pull data from Spotify later
 - Responsive layout for phone and tablet
 - Clean up genres and tags into a consistent vocabulary
-- Publish it online
 - Adjustable grid size: choose how many covers per row (roughly 2 to 10), with icon controls on the toolbar line next to search and sort. **Only if it can be fast, responsive and smooth.** (Claude's note: the column count is already a single CSS variable, `--grid-cols`, so switching needs no re-render; a smooth resize animation is the part to prototype first.)
 - Sound effects: make my own and try them on the site, without them getting annoying. (Claude's note: browsers only allow sound after the first click or keypress, so it fits interactions like opening an album. A mute toggle that's remembered between visits is worth having from the start.)
