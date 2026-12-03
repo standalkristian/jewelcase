@@ -50,8 +50,9 @@
      themselves are CHIP_SHAPES in script.js. */
   --chip-fill: #140c09;
   --chip-fill-hover: #23160f;
-  --chip-fill-active: #000;
+  --chip-fill-active: var(--rating-gold);
   /* a chip that's switched on */
+  --chip-text-active: #140c09;
 
   /* Keyboard focus ring on covers and chips. Only shows when you use Tab,
      never on mouse clicks (that's what :focus-visible does). */
@@ -252,6 +253,10 @@ body {
 
 .filter-chip:hover>.chip-shape path {
   fill: var(--chip-fill-hover);
+}
+
+.filter-chip.is-active {
+  color: var(--chip-text-active);
 }
 
 .filter-chip.is-active>.chip-shape path {

@@ -121,7 +121,7 @@ Genre, tag and sort chips, the search bar and the Filters button have irregular,
 | Wander | wavy | 0.7 |
 
 - **Smooth** shapes have one long curve per edge; **wavy** shapes are a list of anchor points joined by one smooth curve (more anchors = more waves). The comment above `CHIP_SHAPES` explains every number. `strength` is the irregularity: 0 = a perfect pill.
-- **Colours** in `:root`: `--chip-fill`, `--chip-fill-hover` and `--chip-fill-active` (a chip that's switched on). No outline: I tried a light pen line around active chips and didn't like it. Inside the filter drawer on small screens the chips are a bit lighter (set on `.filters` in "Small screens").
+- **Colours** in `:root`: `--chip-fill`, `--chip-fill-hover` and `--chip-fill-active` (a chip that's switched on: the rating gold, `--rating-gold`) with dark text `--chip-text-active`. No outline: I tried a light pen line around active chips and didn't like it. Inside the filter drawer on small screens the chips are a bit lighter (set on `.filters` in "Small screens").
 - Not shaped (yet): mood buttons, Clear/Done, and the tag pills in the album window.
 
 ### Filters (`matchesFilters`, `renderChips`, `renderMoodIcons`)
