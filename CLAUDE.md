@@ -113,18 +113,18 @@ Decided in December 2026 from live mockups: 2 covers per row on phones, filters 
 ### Hand-drawn chips (`CHIP_SHAPES`, `drawChipShapes` in `script.js`)
 Genre, tag and sort chips, the search bar, the Filters button and the tag pills in the album window have irregular, hand-drawn-looking pill shapes with a solid fill (no transparency). Chosen in December 2026 from mockups.
 - **How it works:** each element gets an SVG (`.chip-shape`) behind its text, drawn to its exact size. A shape is a recipe, not a picture, so the ends stay round on short chips and long elements (the search bar) get long curves. Chips are redrawn after every re-render; the search bar and Filters button also redraw when their size changes (`ResizeObserver`), and everything redraws once the web fonts have loaded.
-- **Six shapes, mixed:** each chip takes the next shape in turn, so neighbours differ. `drawAllChipShapes()` in `init()` sets which shape each group starts on; the search bar uses Soft lean and the Filters button Ripple. The album window's tag pills are drawn in `setPills()`, starting on Lopsided.
+- **Which element gets which shape:** `drawChipShapes(elements, shapes)` takes either a shape's name (every element gets that shape) or a number (start on that shape in `CHIP_SHAPES`, counting from 0, then take the next one in turn, looping, so neighbours differ). `drawAllChipShapes()` in `init()` sets it per group:
+  - Search bar, Filters button and sort chips: all one shape, `TOOLBAR_SHAPE` (Soft lean).
+  - Genre chips loop from 0, tag chips from 3. The album window's tag pills are drawn in `setPills()`, looping from 2.
 
-| Shape | Kind | Irregularity (`strength`) |
-|---|---|---|
-| Soft lean | smooth | 2.2 |
-| Full belly | smooth | 1.8 |
-| Lopsided | smooth | 1.2 |
-| Ripple | wavy | 0.4 |
-| Cloud top | wavy | 0.8 |
-| Wander | wavy | 0.5 |
+| # | Shape | Kind | Irregularity (`strength`) |
+|---|---|---|---|
+| 0 | Soft lean | smooth | 1.9 |
+| 1 | Full belly | smooth | 1.2 |
+| 2 | Lopsided | smooth | 1.2 |
+| 3 | Tilted | smooth | 1.0 |
 
-  A seventh shape, Tilted, was removed in December 2026. It's still in the playground (`mockups/chip-shapes.html`).
+  The wavy shapes (Ripple, Cloud top, Wander) were switched off in December 2026 because the mix looked too random. Their recipes are still in the playground (`mockups/chip-shapes.html`), and the code that draws wavy shapes (`wavyShapePath`) is still in `script.js`, so one can be pasted back into `CHIP_SHAPES`.
 
 - **Smooth** shapes have one long curve per edge; **wavy** shapes are a list of anchor points joined by one smooth curve (more anchors = more waves). The comment above `CHIP_SHAPES` explains every number. `strength` is the irregularity: 0 = a perfect pill.
 - **Colours** in `:root`: `--chip-fill`, `--chip-fill-hover` and `--chip-fill-active` (a chip that's switched on: the rating gold, `--rating-gold`) with dark text `--chip-text-active`. No outline: I tried a light pen line around active chips and didn't like it. Inside the filter drawer on small screens the chips are a bit lighter (set on `.filters` in "Small screens").

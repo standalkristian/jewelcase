@@ -332,12 +332,12 @@ function closeAlbumModal() {
 //   Every value pushes its anchor outward (+) or inward (−). More values = more waves.
 const CHIP_SHAPES = [
   {
-    name: "Soft lean", kind: "smooth", strength: 2.2,
+    name: "Soft lean", kind: "smooth", strength: 1.9,
     corners: [0.03, -0.02, 0.0, 0.04], top: [-0.06, -0.01], bottom: [0.02, 0.06],
     ends: [1.0, 0.94], endTilt: [0.02, -0.02], along: [0.3, 0.7],
   },
   {
-    name: "Full belly", kind: "smooth", strength: 1.8,
+    name: "Full belly", kind: "smooth", strength: 1.2,
     corners: [0.02, 0.03, -0.01, 0.0], top: [-0.02, -0.02], bottom: [0.09, 0.07],
     ends: [1.06, 0.92], endTilt: [-0.02, 0.03], along: [0.35, 0.65],
   },
@@ -347,23 +347,12 @@ const CHIP_SHAPES = [
     ends: [1.16, 0.86], endTilt: [0.05, -0.03], along: [0.25, 0.75],
   },
   {
-    name: "Ripple", kind: "wavy", strength: 0.4,
-    top: [0, 0.05, -0.03, 0.04, -0.02, 0],
-    bottom: [0, 0.04, -0.03, 0.05, -0.02, 0],
-    right: [0.03, -0.02, 0.04], left: [0.02, 0.05, -0.01],
+    name: "Tilted", kind: "smooth", strength: 1.0,
+    corners: [0.07, -0.05, -0.04, 0.07], top: [0.0, -0.03], bottom: [0.03, 0.0],
+    ends: [1.0, 0.98], endTilt: [0.04, -0.04], along: [0.35, 0.65],
   },
-  {
-    name: "Cloud top", kind: "wavy", strength: 0.8,
-    top: [0, 0.06, -0.01, 0.07, -0.02, 0.05, 0],
-    bottom: [0, 0.02, -0.01, 0.03, 0],
-    right: [0.04, 0.0, 0.03], left: [0.02, 0.04, 0.0],
-  },
-  {
-    name: "Wander", kind: "wavy", strength: 0.5,
-    top: [0.03, -0.02, 0.05, -0.03, 0.04, -0.01],
-    bottom: [-0.02, 0.05, -0.03, 0.02, 0.06, -0.01],
-    right: [0.06, -0.03, 0.02], left: [-0.02, 0.03, 0.05],
-  },
+  // The wavy shapes (Ripple, Cloud top, Wander) are switched off for now.
+  // Their recipes are in mockups/chip-shapes.html: paste one in here to bring it back.
 ];
 
 const unitVec = (a, b) => {
@@ -439,10 +428,15 @@ function wavyShapePath(w, h, s) {
   return d + " Z";
 }
 
-// Draw shapes behind a list of elements. `first` picks which shape the first
-// element gets; the rest take the next shape in turn, so neighbours differ.
+// Draw shapes behind a list of elements. `shapes` is either
+//   a shape's name, e.g. "Soft lean": every element gets that one shape, or
+//   a number: the first element gets that shape in CHIP_SHAPES (0 = the first),
+//     the rest take the next shape in turn (looping), so neighbours differ.
 // All sizes are read first, then all shapes written, so the page lays out once.
-function drawChipShapes(elements, first = 0) {
+function drawChipShapes(elements, shapes = 0) {
+  const fixed = typeof shapes === "string"
+    ? CHIP_SHAPES.find((s) => s.name === shapes) ?? CHIP_SHAPES[0]
+    : null;
   const els = [...elements];
   const sizes = els.map((el) => [el.offsetWidth, el.offsetHeight]);
   els.forEach((el, i) => {
@@ -450,7 +444,7 @@ function drawChipShapes(elements, first = 0) {
     el.querySelector(":scope > .chip-shape")?.remove();
     if (!w || !h) return; // not laid out (e.g. hidden): nothing to draw
 
-    const shape = CHIP_SHAPES[(first + i) % CHIP_SHAPES.length];
+    const shape = fixed ?? CHIP_SHAPES[(shapes + i) % CHIP_SHAPES.length];
     const d = shape.kind === "wavy" ? wavyShapePath(w, h, shape) : smoothShapePath(w, h, shape);
     el.insertAdjacentHTML(
       "afterbegin",
@@ -858,22 +852,25 @@ async function init() {
     if (focusIndex >= 0) focusGroup.children[focusIndex]?.focus();
   }
 
-  // Which shape each group starts on (see CHIP_SHAPES), so the first chips of
-  // different groups don't all match. The search bar uses shape 0 (Soft lean).
+  // Which shapes each group gets (see drawChipShapes). The toolbar (search bar,
+  // Filters button, sort chips) all use one shape; the genre and tag chips
+  // loop through every shape, starting at different ones so the first chips
+  // of the two groups don't match.
   const searchBox = searchEl.closest(".search");
+  const TOOLBAR_SHAPE = "Soft lean";
 
   function drawAllChipShapes() {
-    drawChipShapes([searchBox], 0);
-    drawChipShapes([filtersToggle], 3);
-    drawChipShapes(sortEl.children, 1);
+    drawChipShapes([searchBox], TOOLBAR_SHAPE);
+    drawChipShapes([filtersToggle], TOOLBAR_SHAPE);
+    drawChipShapes(sortEl.children, TOOLBAR_SHAPE);
     drawChipShapes(genresEl.children, 0);
     drawChipShapes(tagsEl.children, 3);
   }
 
   // The search bar and Filters button aren't rebuilt, but their size can
   // change (window width, fonts loading), so also redraw them when it does.
-  new ResizeObserver(() => drawChipShapes([searchBox], 0)).observe(searchBox);
-  new ResizeObserver(() => drawChipShapes([filtersToggle], 3)).observe(filtersToggle);
+  new ResizeObserver(() => drawChipShapes([searchBox], TOOLBAR_SHAPE)).observe(searchBox);
+  new ResizeObserver(() => drawChipShapes([filtersToggle], TOOLBAR_SHAPE)).observe(filtersToggle);
 
   // Chip widths change once the web fonts arrive: redraw them then.
   document.fonts.ready.then(drawAllChipShapes);
