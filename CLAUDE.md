@@ -111,23 +111,25 @@ Decided in December 2026 from live mockups: 2 covers per row on phones, filters 
 - Tweakable: `--search-width`, `--toolbar-bg` (search bar fill), `--toolbar-bg-focus` (fill while typing) in `:root`; sort chips reuse `.filter-chip`.
 
 ### Hand-drawn chips (`CHIP_SHAPES`, `drawChipShapes` in `script.js`)
-Genre, tag and sort chips, the search bar and the Filters button have irregular, hand-drawn-looking pill shapes with a solid fill (no transparency). Chosen in December 2026 from mockups.
+Genre, tag and sort chips, the search bar, the Filters button and the tag pills in the album window have irregular, hand-drawn-looking pill shapes with a solid fill (no transparency). Chosen in December 2026 from mockups.
 - **How it works:** each element gets an SVG (`.chip-shape`) behind its text, drawn to its exact size. A shape is a recipe, not a picture, so the ends stay round on short chips and long elements (the search bar) get long curves. Chips are redrawn after every re-render; the search bar and Filters button also redraw when their size changes (`ResizeObserver`), and everything redraws once the web fonts have loaded.
-- **Seven shapes, mixed:** each chip takes the next shape in turn, so neighbours differ. `drawAllChipShapes()` in `init()` sets which shape each group starts on; the search bar uses Soft lean.
+- **Six shapes, mixed:** each chip takes the next shape in turn, so neighbours differ. `drawAllChipShapes()` in `init()` sets which shape each group starts on; the search bar uses Soft lean and the Filters button Ripple. The album window's tag pills are drawn in `setPills()`, starting on Lopsided.
 
 | Shape | Kind | Irregularity (`strength`) |
 |---|---|---|
-| Soft lean | smooth | 2.5 |
-| Full belly | smooth | 2.0 |
-| Lopsided | smooth | 2.1 |
-| Tilted | smooth | 1.2 |
-| Ripple | wavy | 1.0 |
-| Cloud top | wavy | 2.2 |
-| Wander | wavy | 0.7 |
+| Soft lean | smooth | 2.2 |
+| Full belly | smooth | 1.8 |
+| Lopsided | smooth | 1.2 |
+| Ripple | wavy | 0.4 |
+| Cloud top | wavy | 0.8 |
+| Wander | wavy | 0.5 |
+
+  A seventh shape, Tilted, was removed in December 2026. It's still in the playground (`mockups/chip-shapes.html`).
 
 - **Smooth** shapes have one long curve per edge; **wavy** shapes are a list of anchor points joined by one smooth curve (more anchors = more waves). The comment above `CHIP_SHAPES` explains every number. `strength` is the irregularity: 0 = a perfect pill.
 - **Colours** in `:root`: `--chip-fill`, `--chip-fill-hover` and `--chip-fill-active` (a chip that's switched on: the rating gold, `--rating-gold`) with dark text `--chip-text-active`. No outline: I tried a light pen line around active chips and didn't like it. Inside the filter drawer on small screens the chips are a bit lighter (set on `.filters` in "Small screens").
-- Not shaped (yet): mood buttons, Clear/Done, and the tag pills in the album window.
+- The album window's tag pills keep their own see-through fill: `--pill-fill` and `--pill-fill-hover` in `:root`.
+- Not shaped (yet): mood buttons and Clear/Done.
 
 ### Filters (`matchesFilters`, `renderChips`, `renderMoodIcons`)
 - Three groups: **Mood** (icon buttons), **Genre** (text chips, from `main_genre`) and **Tags** (text chips).
@@ -161,7 +163,7 @@ In the filter sidebar, mood buttons are dark (`--c3`) when off and take the mood
 - **Panel:** near-black with a subtle repeating SVG pattern, an SVG noise overlay (`#noiseFilter` in `index.html`, blended with `mix-blend-mode: overlay`), and large rounded corners (3rem).
 - **Left:** a big cover. The column is `min(720px, 85vh, 50%)` in `.modal-content`: 720px, but smaller on short or narrow screens so the cover is never cut off. If the cover fly animation doesn't finish (e.g. the tab was hidden), a 500ms safety timer in `openAlbumModal` shows the real cover anyway.
 - **Right:**
-  - **Header:** a gem-shaped rating badge (pentagon SVG, coloured with `getRatingColor`), the artist (subtitle) and the title (*Knewave*). A zig-zag "wave" divider draws itself in underneath.
+  - **Header:** a gem-shaped rating badge (pentagon SVG, coloured with `getRatingColor`), the title (*Knewave*) with the artist (subtitle) underneath. The order is set in `.modal-heading` in `index.html`. A zig-zag "wave" divider draws itself in underneath.
   - **Row 1:** mood icons (coloured squares that float in one after another) | vertical wave divider | Info: genre • year • type, then the runtime.
   - **Row 2:** tracklist (scrollable) | vertical wave divider | tags as pills.
 - **Closing:** clicking outside the panel (on the dark backdrop) or pressing Escape. Clicks inside the panel do nothing.

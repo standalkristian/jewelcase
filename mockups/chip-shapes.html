@@ -102,19 +102,19 @@
 //   Every value pushes its anchor outward (+) or inward (−). More values = more waves.
 const SHAPES = [
   {
-    id: "lean", kind: "smooth", name: "Soft lean", strength: 2.5,
+    id: "lean", kind: "smooth", name: "Soft lean", strength: 2.2,
     desc: "Top edge rises gently to the right, bottom sags a touch.",
     corners: [0.03, -0.02, 0.0, 0.04], top: [-0.06, -0.01], bottom: [0.02, 0.06],
     ends: [1.0, 0.94], endTilt: [0.02, -0.02], along: [0.3, 0.7],
   },
   {
-    id: "belly", kind: "smooth", name: "Full belly", strength: 2.0,
+    id: "belly", kind: "smooth", name: "Full belly", strength: 1.8,
     desc: "Flat top, a soft rounded belly underneath, like one quick stroke.",
     corners: [0.02, 0.03, -0.01, 0.0], top: [-0.02, -0.02], bottom: [0.09, 0.07],
     ends: [1.06, 0.92], endTilt: [-0.02, 0.03], along: [0.35, 0.65],
   },
   {
-    id: "lopsided", kind: "smooth", name: "Lopsided", strength: 2.1,
+    id: "lopsided", kind: "smooth", name: "Lopsided", strength: 1.2,
     desc: "One end fatter than the other, and the edges make a gentle S.",
     corners: [-0.01, 0.04, -0.02, 0.02], top: [-0.07, 0.03], bottom: [0.05, -0.03],
     ends: [1.16, 0.86], endTilt: [0.05, -0.03], along: [0.25, 0.75],
@@ -126,21 +126,21 @@ const SHAPES = [
     ends: [1.0, 0.98], endTilt: [0.04, -0.04], along: [0.35, 0.65],
   },
   {
-    id: "ripple", kind: "wavy", name: "Ripple", strength: 1.0, isNew: true,
+    id: "ripple", kind: "wavy", name: "Ripple", strength: 0.4, isNew: true,
     desc: "Two soft waves along the top and the bottom, out of step with each other.",
     top: [0, 0.05, -0.03, 0.04, -0.02, 0],
     bottom: [0, 0.04, -0.03, 0.05, -0.02, 0],
     right: [0.03, -0.02, 0.04], left: [0.02, 0.05, -0.01],
   },
   {
-    id: "cloud", kind: "wavy", name: "Cloud top", strength: 2.2, isNew: true,
+    id: "cloud", kind: "wavy", name: "Cloud top", strength: 0.8, isNew: true,
     desc: "Three gentle bumps along the top, a calmer bottom. A little cartoony.",
     top: [0, 0.06, -0.01, 0.07, -0.02, 0.05, 0],
     bottom: [0, 0.02, -0.01, 0.03, 0],
     right: [0.04, 0.0, 0.03], left: [0.02, 0.04, 0.0],
   },
   {
-    id: "wander", kind: "wavy", name: "Wander", strength: 0.7, isNew: true,
+    id: "wander", kind: "wavy", name: "Wander", strength: 0.5, isNew: true,
     desc: "Irregular waves of different sizes, and ends that aren't quite round. The most hand-drawn.",
     top: [0.03, -0.02, 0.05, -0.03, 0.04, -0.01],
     bottom: [-0.02, 0.05, -0.03, 0.02, 0.06, -0.01],

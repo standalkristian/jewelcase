@@ -54,6 +54,10 @@
   /* a chip that's switched on */
   --chip-text-active: #140c09;
 
+  /* Tag pills in the album window (same shapes as the chips) */
+  --pill-fill: rgba(255, 255, 255, 0.08);
+  --pill-fill-hover: rgba(255, 255, 255, 0.16);
+
   /* Keyboard focus ring on covers and chips. Only shows when you use Tab,
      never on mouse clicks (that's what :focus-visible does). */
   --focus-ring: 2px solid rgba(255, 255, 255, 0.85);
@@ -625,15 +629,21 @@ button.filter-chip {
   gap: 0.5rem;
 }
 
+/* Tag pills in the album window. The background is the hand-drawn shape
+   (.chip-shape, drawn by setPills() in script.js); colours are --pill-* in :root. */
 .pill {
   font-size: 0.75rem;
   padding: 0.25rem 0.5rem;
-  border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.08);
+  position: relative;
+  isolation: isolate;
 }
 
-.pill:hover {
-  background: rgba(255, 255, 255, 0.16)
+.pill>.chip-shape path {
+  fill: var(--pill-fill);
+}
+
+.pill:hover>.chip-shape path {
+  fill: var(--pill-fill-hover);
 }
 
 .modal-header {

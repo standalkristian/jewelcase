@@ -203,6 +203,9 @@ function setPills(id, values) {
     pill.textContent = "—";
     el.appendChild(pill);
   }
+
+  // Same hand-drawn shapes as the filter chips, starting on shape 2 (Lopsided)
+  drawChipShapes(el.children, 2);
 }
 
 function openAlbumModal(album, anim) {
@@ -329,39 +332,34 @@ function closeAlbumModal() {
 //   Every value pushes its anchor outward (+) or inward (−). More values = more waves.
 const CHIP_SHAPES = [
   {
-    name: "Soft lean", kind: "smooth", strength: 2.5,
+    name: "Soft lean", kind: "smooth", strength: 2.2,
     corners: [0.03, -0.02, 0.0, 0.04], top: [-0.06, -0.01], bottom: [0.02, 0.06],
     ends: [1.0, 0.94], endTilt: [0.02, -0.02], along: [0.3, 0.7],
   },
   {
-    name: "Full belly", kind: "smooth", strength: 2.0,
+    name: "Full belly", kind: "smooth", strength: 1.8,
     corners: [0.02, 0.03, -0.01, 0.0], top: [-0.02, -0.02], bottom: [0.09, 0.07],
     ends: [1.06, 0.92], endTilt: [-0.02, 0.03], along: [0.35, 0.65],
   },
   {
-    name: "Lopsided", kind: "smooth", strength: 2.1,
+    name: "Lopsided", kind: "smooth", strength: 1.2,
     corners: [-0.01, 0.04, -0.02, 0.02], top: [-0.07, 0.03], bottom: [0.05, -0.03],
     ends: [1.16, 0.86], endTilt: [0.05, -0.03], along: [0.25, 0.75],
   },
   {
-    name: "Tilted", kind: "smooth", strength: 1.2,
-    corners: [0.07, -0.05, -0.04, 0.07], top: [0.0, -0.03], bottom: [0.03, 0.0],
-    ends: [1.0, 0.98], endTilt: [0.04, -0.04], along: [0.35, 0.65],
-  },
-  {
-    name: "Ripple", kind: "wavy", strength: 1.0,
+    name: "Ripple", kind: "wavy", strength: 0.4,
     top: [0, 0.05, -0.03, 0.04, -0.02, 0],
     bottom: [0, 0.04, -0.03, 0.05, -0.02, 0],
     right: [0.03, -0.02, 0.04], left: [0.02, 0.05, -0.01],
   },
   {
-    name: "Cloud top", kind: "wavy", strength: 2.2,
+    name: "Cloud top", kind: "wavy", strength: 0.8,
     top: [0, 0.06, -0.01, 0.07, -0.02, 0.05, 0],
     bottom: [0, 0.02, -0.01, 0.03, 0],
     right: [0.04, 0.0, 0.03], left: [0.02, 0.04, 0.0],
   },
   {
-    name: "Wander", kind: "wavy", strength: 0.7,
+    name: "Wander", kind: "wavy", strength: 0.5,
     top: [0.03, -0.02, 0.05, -0.03, 0.04, -0.01],
     bottom: [-0.02, 0.05, -0.03, 0.02, 0.06, -0.01],
     right: [0.06, -0.03, 0.02], left: [-0.02, 0.03, 0.05],
@@ -866,7 +864,7 @@ async function init() {
 
   function drawAllChipShapes() {
     drawChipShapes([searchBox], 0);
-    drawChipShapes([filtersToggle], 4);
+    drawChipShapes([filtersToggle], 3);
     drawChipShapes(sortEl.children, 1);
     drawChipShapes(genresEl.children, 0);
     drawChipShapes(tagsEl.children, 3);
@@ -875,7 +873,7 @@ async function init() {
   // The search bar and Filters button aren't rebuilt, but their size can
   // change (window width, fonts loading), so also redraw them when it does.
   new ResizeObserver(() => drawChipShapes([searchBox], 0)).observe(searchBox);
-  new ResizeObserver(() => drawChipShapes([filtersToggle], 4)).observe(filtersToggle);
+  new ResizeObserver(() => drawChipShapes([filtersToggle], 3)).observe(filtersToggle);
 
   // Chip widths change once the web fonts arrive: redraw them then.
   document.fonts.ready.then(drawAllChipShapes);
