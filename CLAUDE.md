@@ -165,7 +165,7 @@ In the filter sidebar, mood buttons are dark (`--c3`) when off and take the mood
 - **Right:**
   - **Header:** a gem-shaped rating badge (pentagon SVG, coloured with `getRatingColor`), the title (*Knewave*) with the artist (subtitle) underneath. The order is set in `.modal-heading` in `index.html`. A zig-zag "wave" divider draws itself in underneath.
   - **Row 1:** mood icons (coloured squares that float in one after another) | vertical wave divider | Info: genre • year • type, then the runtime.
-  - **Row 2:** tracklist (scrollable) | vertical wave divider | tags as pills.
+  - **Row 2:** tracklist (scrollable) | vertical wave divider | tags as pills. The tracklist column is as wide as the longest track (`minmax(180px, max-content)` in `.modal-body-part`), and tracks never wrap (`white-space: nowrap` on `.tracklist li`). At 1300px and below the window is too narrow for the longest names, so they may wrap there.
 - **Closing:** clicking outside the panel (on the dark backdrop) or pressing Escape. Clicks inside the panel do nothing.
 - **Focus:** opening moves keyboard focus into the panel and makes the page behind `inert` (unclickable, skipped by Tab) via `setPageInert()`. Tab then reaches the scrollable tracklist (arrow keys scroll it). Closing gives focus back to the cover you opened (`modalReturnFocus`).
 - Shows every mood the album has (up to all 11), each with its own float-in delay.

@@ -765,6 +765,10 @@ button.filter-chip {
 .tracklist li {
   margin: 0.15rem 0;
   opacity: 0.95;
+  /* The column is as wide as the longest track (max-content in .modal-body-part),
+     but rounding can leave it a fraction of a pixel short, which wrapped the
+     time onto a new line. nowrap keeps every track on one line. */
+  white-space: nowrap;
 }
 
 .mood-row {
@@ -1116,6 +1120,12 @@ button.filter-chip {
 @media (max-width: 1300px) {
   :root {
     --grid-cols: 4;
+  }
+
+  /* The album window is too narrow here for the longest track names,
+     so let them wrap instead of running off the side. */
+  .tracklist li {
+    white-space: normal;
   }
 }
 
