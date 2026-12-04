@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jewelcase – hand-drawn pill shapes</title>
+<link href="https://fonts.googleapis.com/css2?family=Dr+Sugiyama&family=Knewave&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  html, body { height: auto; overflow: auto; }
+  body { display: block; padding: 2rem 4rem 5rem; font-family: var(--font-info); }
+
+  /* placeholder fill: solid, so the shape reads clearly. Not a colour proposal. */
+  :root { --chip-fill: #140c09; }
+
+  h1 { font-family: var(--font-header); font-weight: normal; font-size: 2.2rem; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.25rem; margin: 2.5rem 0 0.25rem; }
+  .intro { max-width: 52rem; opacity: 0.85; line-height: 1.5; margin: 0 0 1rem; }
+
+  .shape-block {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+    padding: 1.75rem 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.25);
+  }
+  .shape-name { font-size: 1.1rem; font-weight: 700; }
+  .shape-name span { opacity: 0.5; margin-right: 0.4rem; }
+  .shape-desc { font-size: 0.85rem; opacity: 0.75; margin-top: 0.25rem; line-height: 1.45; }
+  .big { margin-top: 1rem; }
+  .real { display: flex; flex-direction: column; gap: 1.1rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+  /* the hand-drawn shape sits behind the text as an SVG */
+  .hchip, .hsearch { position: relative; isolation: isolate; }
+  .hchip > svg.shape, .hsearch > svg.shape {
+    position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none;
+  }
+  .shape path { fill: var(--chip-fill); }
+
+  .hchip {
+    display: inline-block;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.6rem;
+    color: white;
+    user-select: none;
+  }
+  .hchip.big-chip { font-size: 2.2rem; padding: 0.5rem 1.6rem; }
+
+  .hsearch {
+    display: flex; align-items: center; gap: 0.5rem;
+    width: 300px;
+    padding: 0.45rem 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+  }
+  .hsearch svg.icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; flex: none; }
+  .hsearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: white; font: inherit; }
+  .hsearch input::placeholder { color: rgba(255, 255, 255, 0.6); }
+
+  /* per-shape irregularity slider */
+  .strength { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.9rem; font-size: 0.8rem; }
+  .strength input { width: 160px; accent-color: #d4af37; }
+  .strength output { font-weight: 700; min-width: 2.5rem; }
+
+  .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6; margin-bottom: -0.5rem; }
+</style>
+</head>
+<body>
+
+<h1>Jewelcase</h1>
+<p class="intro">Hand-drawn pill shapes. Each shape is a recipe, redrawn for every chip's size, so the ends stay round and the curves stretch with the length (that's why the search bar gets much longer curves). Every shape has its own irregularity slider; the mixed rows at the bottom use each shape's own setting. The fill colour is just a solid placeholder.</p>
+
+<h2>Your four</h2>
+<div id="mine"></div>
+
+<h2>Three new wavy shapes</h2>
+<p class="intro">More anchor points along the edges, so the outline gently waves instead of making one long curve. Much calmer than the reference picture, since chips are only about 24 px tall.</p>
+<div id="wavy"></div>
+
+<h2>Mixed</h2>
+<div id="mixed"></div>
+
+<script>
+// ===================================================================
+// Two kinds of recipe. Every number is a fraction of the chip's height,
+// so the same recipe works at any size. `strength` is the irregularity.
+// ===================================================================
+
+// --- "smooth": one long curve per edge (your four) ---
+//   corners: how far each corner of the straight part sits up (−) or down (+): [top-left, top-right, bottom-right, bottom-left]
+//   top / bottom: how much each edge bulges, at its left and right part.
+//                 Top: − bulges out (up), + dips in. Bottom: + bulges out (down), − dips in.
+//   ends: width of the rounded ends [left, right]. 1 = a half circle, more = fatter, less = flatter.
+//   endTilt: moves the tip of each end up (−) or down (+) [left, right].
+//   along: where along the edge the bulges peak [first, second], 0 = left, 1 = right.
+//
+// --- "wavy": anchor points joined by one smooth curve (the new three) ---
+//   top: anchor points along the top edge, left to right (first and last are the corners).
+//   bottom: anchor points along the bottom edge, RIGHT to left.
+//   right / left: three anchor points around each rounded end (upper, tip, lower).
+//   Every value pushes its anchor outward (+) or inward (−). More values = more waves.
+const SHAPES = [
+  {
+    id: "lean", kind: "smooth", name: "Soft lean", strength: 2.5,
+    desc: "Top edge rises gently to the right, bottom sags a touch.",
+    corners: [0.03, -0.02, 0.0, 0.04], top: [-0.06, -0.01], bottom: [0.02, 0.06],
+    ends: [1.0, 0.94], endTilt: [0.02, -0.02], along: [0.3, 0.7],
+  },
+  {
+    id: "belly", kind: "smooth", name: "Full belly", strength: 2.0,
+    desc: "Flat top, a soft rounded belly underneath, like one quick stroke.",
+    corners: [0.02, 0.03, -0.01, 0.0], top: [-0.02, -0.02], bottom: [0.09, 0.07],
+    ends: [1.06, 0.92], endTilt: [-0.02, 0.03], along: [0.35, 0.65],
+  },
+  {
+    id: "lopsided", kind: "smooth", name: "Lopsided", strength: 2.1,
+    desc: "One end fatter than the other, and the edges make a gentle S.",
+    corners: [-0.01, 0.04, -0.02, 0.02], top: [-0.07, 0.03], bottom: [0.05, -0.03],
+    ends: [1.16, 0.86], endTilt: [0.05, -0.03], along: [0.25, 0.75],
+  },
+  {
+    id: "tilted", kind: "smooth", name: "Tilted", strength: 1.2,
+    desc: "The whole pill sits slightly rotated, like a sticker put on by hand.",
+    corners: [0.07, -0.05, -0.04, 0.07], top: [0.0, -0.03], bottom: [0.03, 0.0],
+    ends: [1.0, 0.98], endTilt: [0.04, -0.04], along: [0.35, 0.65],
+  },
+  {
+    id: "ripple", kind: "wavy", name: "Ripple", strength: 1.0, isNew: true,
+    desc: "Two soft waves along the top and the bottom, out of step with each other.",
+    top: [0, 0.05, -0.03, 0.04, -0.02, 0],
+    bottom: [0, 0.04, -0.03, 0.05, -0.02, 0],
+    right: [0.03, -0.02, 0.04], left: [0.02, 0.05, -0.01],
+  },
+  {
+    id: "cloud", kind: "wavy", name: "Cloud top", strength: 2.2, isNew: true,
+    desc: "Three gentle bumps along the top, a calmer bottom. A little cartoony.",
+    top: [0, 0.06, -0.01, 0.07, -0.02, 0.05, 0],
+    bottom: [0, 0.02, -0.01, 0.03, 0],
+    right: [0.04, 0.0, 0.03], left: [0.02, 0.04, 0.0],
+  },
+  {
+    id: "wander", kind: "wavy", name: "Wander", strength: 0.7, isNew: true,
+    desc: "Irregular waves of different sizes, and ends that aren't quite round. The most hand-drawn.",
+    top: [0.03, -0.02, 0.05, -0.03, 0.04, -0.01],
+    bottom: [-0.02, 0.05, -0.03, 0.02, 0.06, -0.01],
+    right: [0.06, -0.03, 0.02], left: [-0.02, 0.03, 0.05],
+  },
+];
+
+// ===== helpers =====
+const unit = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1; return [dx / d, dy / d]; };
+const add = (p, d, m) => [p[0] + d[0] * m, p[1] + d[1] * m];
+const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const pt = (p) => p.map((v) => v.toFixed(2)).join(" ");
+
+// ===== "smooth" recipe =====
+function smoothPath(w, h, s) {
+  const S = s.strength;
+  const r = h / 2, k = 0.5523; // k: how round the ends are drawn (0.5523 ≈ a true circle)
+  const xL = r, xR = w - r, len = Math.max(0, xR - xL);
+  const f = Math.min(1, len / (1.5 * h)) * S; // calmer on very short chips
+  const ends = s.ends.map((e) => 1 + (e - 1) * S), endTilt = s.endTilt.map((t) => t * S);
+  const [tl, tr, br, bl] = s.corners.map((v) => v * h * f);
+
+  const TL = [xL, tl], TR = [xR, tr], BR = [xR, h + br], BL = [xL, h + bl];
+  const tC1 = [xL + len * s.along[0], s.top[0] * h * f];
+  const tC2 = [xL + len * s.along[1], s.top[1] * h * f];
+  const bC1 = [xL + len * s.along[1], h + s.bottom[1] * h * f];
+  const bC2 = [xL + len * s.along[0], h + s.bottom[0] * h * f];
+
+  const rx = r * ends[1];
+  const tipR = [Math.max(TR[0], BR[0]) + rx, h / 2 + endTilt[1] * h];
+  const rc1 = add(TR, unit(tC2, TR), k * rx);
+  const rc2 = [tipR[0], tipR[1] - k * (tipR[1] - TR[1])];
+  const rc3 = [tipR[0], tipR[1] + k * (BR[1] - tipR[1])];
+  const rc4 = add(BR, unit(bC1, BR), k * rx);
+
+  const lx = r * ends[0];
+  const tipL = [Math.min(TL[0], BL[0]) - lx, h / 2 + endTilt[0] * h];
+  const lc1 = add(BL, unit(bC2, BL), k * lx);
+  const lc2 = [tipL[0], tipL[1] + k * (BL[1] - tipL[1])];
+  const lc3 = [tipL[0], tipL[1] - k * (tipL[1] - TL[1])];
+  const lc4 = add(TL, unit(tC1, TL), k * lx);
+
+  return `M ${pt(TL)} C ${pt(tC1)}, ${pt(tC2)}, ${pt(TR)} C ${pt(rc1)}, ${pt(rc2)}, ${pt(tipR)} ` +
+         `C ${pt(rc3)}, ${pt(rc4)}, ${pt(BR)} C ${pt(bC1)}, ${pt(bC2)}, ${pt(BL)} ` +
+         `C ${pt(lc1)}, ${pt(lc2)}, ${pt(tipL)} C ${pt(lc3)}, ${pt(lc4)}, ${pt(TL)} Z`;
+}
+
+// ===== "wavy" recipe: anchor points around a pill, joined by a smooth curve =====
+function wavyPath(w, h, s) {
+  const S = s.strength;
+  const r = h / 2, len = Math.max(0, w - h);
+  const f = Math.min(1, len / (1.5 * h)) * S; // edges: calmer on very short chips
+  const pts = [];
+
+  s.top.forEach((o, i) => pts.push([r + (len * i) / (s.top.length - 1), -o * h * f]));
+  [-45, 0, 45].forEach((a, i) => {
+    const t = (a * Math.PI) / 180, rr = r + s.right[i] * h * S;
+    pts.push([w - r + rr * Math.cos(t), r + rr * Math.sin(t)]);
+  });
+  s.bottom.forEach((o, i) => pts.push([w - r - (len * i) / (s.bottom.length - 1), h + o * h * f]));
+  [135, 180, 225].forEach((a, i) => {
+    const t = (a * Math.PI) / 180, rr = r + s.left[i] * h * S;
+    pts.push([r + rr * Math.cos(t), r + rr * Math.sin(t)]);
+  });
+
+  // one smooth curve through every anchor (each curve's handles follow the
+  // direction from the previous anchor to the next, sized to the gap)
+  const T = 0.35, n = pts.length;
+  let d = `M ${pt(pts[0])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const gap = dist(p1, p2);
+    d += ` C ${pt(add(p1, unit(p0, p2), gap * T))}, ${pt(add(p2, unit(p3, p1), gap * T))}, ${pt(p2)}`;
+  }
+  return d + " Z";
+}
+
+function drawShape(el, shape) {
+  el.querySelector("svg.shape")?.remove();
+  const w = el.offsetWidth, h = el.offsetHeight;
+  if (!w || !h) return; // hidden element: nothing to draw
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "shape");
+  svg.setAttribute("width", w);
+  svg.setAttribute("height", h);
+  svg.setAttribute("aria-hidden", "true");
+  const d = shape.kind === "wavy" ? wavyPath(w, h, shape) : smoothPath(w, h, shape);
+  svg.innerHTML = `<path d="${d}"/>`;
+  el.prepend(svg);
+}
+
+// ===== Page =====
+const GENRES = ["Jazz", "R&B", "Bossa Nova", "Progressive House", "Folk", "Alternative Hip Hop", "80s", "Psychedelic Soul"];
+const SORTS = ["Random", "Rating", "Year", "Artist", "Length", "Recently added"];
+const searchHtml = `<label class="hsearch"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+  <input type="search" placeholder="Search artists, albums, tracks, tags"></label>`;
+const chips = (list) => list.map((t) => `<span class="hchip">${t}</span>`).join("");
+
+SHAPES.forEach((s, i) => {
+  document.getElementById(s.isNew ? "wavy" : "mine").insertAdjacentHTML("beforeend", `
+    <section class="shape-block" data-shape="${s.id}">
+      <div>
+        <div class="shape-name"><span>${i + 1}</span>${s.name}</div>
+        <div class="shape-desc">${s.desc}</div>
+        <div class="big"><span class="hchip big-chip">Bossa Nova</span></div>
+        <label class="strength">Irregularity
+          <input type="range" min="0" max="4" step="0.1" value="${s.strength}" data-for="${s.id}">
+          <output>${s.strength.toFixed(1)}</output></label>
+      </div>
+      <div class="real">
+        <div class="label">Chips, real size</div>
+        <div class="row">${chips(GENRES)}</div>
+        <div class="label">Search bar, real size</div>
+        ${searchHtml}
+      </div>
+    </section>`);
+});
+
+const MIXES = [
+  { id: "mix-mine", name: "Your four mixed", desc: "Soft lean, Full belly, Lopsided and Tilted in turn, each at its own irregularity.", use: (s) => !s.isNew },
+  { id: "mix-wavy", name: "The three new ones mixed", desc: "Ripple, Cloud top and Wander in turn.", use: (s) => s.isNew },
+  { id: "mix-all", name: "All seven mixed", desc: "Your four plus the three new ones, in turn.", use: () => true },
+];
+MIXES.forEach((m) => {
+  document.getElementById("mixed").insertAdjacentHTML("beforeend", `
+    <section class="shape-block" data-mix="${m.id}">
+      <div>
+        <div class="shape-name">${m.name}</div>
+        <div class="shape-desc">${m.desc}</div>
+      </div>
+      <div class="real">
+        <div class="label">Toolbar</div>
+        <div class="row" style="gap:1.25rem">${searchHtml}<div class="row">${chips(SORTS)}</div></div>
+        <div class="label">Genre chips</div>
+        <div class="row">${chips([...GENRES, "Ambient", "Dubstep", "Electro", "Indietronica", "Modern Classical", "Soul", "Trance"])}</div>
+      </div>
+    </section>`);
+});
+
+function drawAll() {
+  document.querySelectorAll("[data-shape]").forEach((block) => {
+    const shape = SHAPES.find((s) => s.id === block.dataset.shape);
+    block.querySelectorAll(".hchip, .hsearch").forEach((el) => drawShape(el, shape));
+  });
+  MIXES.forEach((m) => {
+    const list = SHAPES.filter(m.use);
+    document.querySelector(`[data-mix="${m.id}"]`).querySelectorAll(".hchip, .hsearch")
+      .forEach((el, n) => drawShape(el, list[n % list.length]));
+  });
+}
+document.fonts.ready.then(drawAll);
+
+document.querySelectorAll(".strength input").forEach((slider) => {
+  slider.addEventListener("input", () => {
+    const shape = SHAPES.find((s) => s.id === slider.dataset.for);
+    shape.strength = Number(slider.value);
+    slider.nextElementSibling.textContent = shape.strength.toFixed(1);
+    drawAll();
+  });
+});
+</script>
+</body>
+</html>

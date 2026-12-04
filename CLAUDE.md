@@ -50,7 +50,12 @@ Jewelcase/
 ├── info.txt           – my notes: design resource links (Lucide, Hero Patterns, backgrounds)
 ├── data/
 │   └── albums.json    – the album collection (a single JSON array)
-└── images/            – album covers, one .jpg per album
+├── images/            – album covers, one .jpg per album
+└── mockups/
+    └── chip-shapes.html – playground for the hand-drawn chip shapes, with an irregularity
+                           slider per shape. Has its own copy of the shape code, so slider
+                           changes don't affect the site (copy the numbers into CHIP_SHAPES
+                           in script.js). Opens straight from disk, no server needed.
 ```
 
 ---
